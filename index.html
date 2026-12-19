@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060812">
+  <title>光启新元 · 2027 新年快乐</title>
+  <meta name="description" content="光启新元，向光而行。收下 2027 的五重祝愿，拆开一封写给未来的长信，抽取新年签，把心愿写进星空，再让一场烟花替你说：新年快乐。">
+  <meta name="author" content="LUMEN 2027">
+  <meta name="keywords" content="2027,新年快乐,2027新年祝福,新年签,心愿墙,新年贺卡,光启新元">
+  <link rel="canonical" href="https://zhangtianyuan120220.github.io/new-year/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="LUMEN 2027">
+  <meta property="og:title" content="光启新元 · 2027 新年快乐">
+  <meta property="og:description" content="新岁启封，向光而行。愿所有奔赴，都有回响；愿每一束微光，都长成星河。">
+  <meta property="og:url" content="https://zhangtianyuan120220.github.io/new-year/">
+  <meta property="og:image" content="https://zhangtianyuan120220.github.io/new-year/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2027 光启新元 · 新岁，向光而行">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="光启新元 · 2027 新年快乐">
+  <meta name="twitter:description" content="新岁启封，向光而行。收下 2027 的五重祝愿，抽取你的新年签。">
+  <meta name="twitter:image" content="https://zhangtianyuan120220.github.io/new-year/assets/images/og-cover.jpg">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/noto-serif-sc-normal-1.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.className = root.className.replace('no-js', 'js');
+      window.setTimeout(function () {
+        if (document.body) document.body.classList.add('is-ready');
+        var loader = document.getElementById('loader');
+        if (loader) loader.classList.add('is-done');
+      }, 3200);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "光启新元 · LUMEN 2027",
+    "url": "https://zhangtianyuan120220.github.io/new-year/",
+    "description": "一份写给 2027 的沉浸式新年祝福：五重祝愿、长信、新年签、心愿星河与烟花盛典。",
+    "inLanguage": "zh-CN"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 页面氛围层 -->
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__glow ambient__glow--amber"></span>
+    <span class="ambient__glow ambient__glow--jade"></span>
+    <span class="ambient__glow ambient__glow--violet"></span>
+  </div>
+  <canvas id="cosmos" class="cosmos" aria-hidden="true"></canvas>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- 开场加载 -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__top">
+        <span>LUMEN</span>
+        <span>MMXXVII</span>
+      </div>
+      <div class="loader__count"><span id="loaderCount">00</span><small>%</small></div>
+      <div class="loader__line"><span id="loaderBar"></span></div>
+      <div class="loader__bottom">
+        <span id="loaderText">正在点亮新岁</span>
+        <span>2027 · A NEW LIGHT</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- 顶部导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="brand" href="#home" aria-label="LUMEN 2027 · 返回首页">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/>
+        </svg>
+        <span class="brand__name">LUMEN</span>
+        <span class="brand__year">2027</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="#prologue" data-nav>序章</a>
+        <a href="#blessings" data-nav>五愿</a>
+        <a href="#letter" data-nav>长信</a>
+        <a href="#fortune" data-nav>新年签</a>
+        <a href="#wishes" data-nav>心愿</a>
+        <a href="#finale" data-nav>终章</a>
+      </nav>
+
+      <div class="site-header__tools">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="声音 OFF · 开启环境声音">
+          <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="sound-toggle__label">声音</span>
+          <span class="sound-toggle__state" id="soundState" aria-hidden="true">OFF</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="MENU · 打开导航菜单">
+          <span class="menu-toggle__label" id="menuToggleLabel">MENU</span>
+          <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端导航 -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+    <div class="mobile-menu__inner">
+      <p class="mobile-menu__eyebrow">2027 · TABLE OF CONTENTS</p>
+      <nav class="mobile-menu__nav" aria-label="移动端导航">
+        <a href="#prologue"><span>01</span><strong>序章</strong><small>OVERTURE</small></a>
+        <a href="#blessings"><span>02</span><strong>五愿</strong><small>FIVE WISHES</small></a>
+        <a href="#letter"><span>03</span><strong>长信</strong><small>A LETTER TO 2027</small></a>
+        <a href="#fortune"><span>04</span><strong>新年签</strong><small>FORTUNE SLIP</small></a>
+        <a href="#wishes"><span>05</span><strong>心愿</strong><small>WISH UPON A STAR</small></a>
+        <a href="#finale"><span>06</span><strong>终章</strong><small>EPILOGUE</small></a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <span class="mobile-menu__star" aria-hidden="true">✦</span>
+        <p>新岁启封，向光而行。</p>
+        <span>HAPPY NEW YEAR · 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__fx" aria-hidden="true">
+        <div class="hero__aurora hero__aurora--one"></div>
+        <div class="hero__aurora hero__aurora--two"></div>
+        <div class="hero__aurora hero__aurora--three"></div>
+        <div class="hero__spotlight" id="heroSpotlight"></div>
+      </div>
+
+      <div class="hero__inner container">
+        <p class="hero__eyebrow intro-item" style="--i: 0">
+          <span class="hero__eyebrow-no">2027</span>
+          <span class="hero__eyebrow-line" aria-hidden="true"></span>
+          <span>A NEW CHAPTER BEGINS</span>
+        </p>
+
+        <div class="hero__stage" aria-hidden="true">
+          <div class="hero__halo">
+            <span class="hero__halo-core"></span>
+          </div>
+          <div class="hero__orbit hero__orbit--one"></div>
+          <div class="hero__orbit hero__orbit--two"></div>
+          <span class="hero__spark hero__spark--one"></span>
+          <span class="hero__spark hero__spark--two"></span>
+          <span class="hero__spark hero__spark--three"></span>
+          <span class="hero__spark hero__spark--four"></span>
+          <div class="hero__year">2027</div>
+          <p class="hero__roman"><span></span>MMXXVII<span></span></p>
+        </div>
+
+        <div class="hero__heading">
+          <h1 class="hero__title intro-item" id="hero-title" style="--i: 1">
+            <span class="hero__title-line">新岁，</span><span class="hero__title-line hero__title-line--accent">向光而行。</span>
+          </h1>
+          <p class="hero__sub intro-item" style="--i: 2">
+            告别 2026，你好 2027。愿所有奔赴，都有回响；<br class="desktop-only">愿每一束微光，都长成星河。
+          </p>
+        </div>
+
+        <div class="countdown intro-item" id="countdown" style="--i: 3">
+          <p class="countdown__caption" id="countdownCaption">距离新岁抵达 · 还有</p>
+          <div class="countdown__cells" aria-hidden="true">
+            <div class="countdown__cell">
+              <span class="countdown__number" id="cdDays">00</span>
+              <span class="countdown__label">天<small>DAYS</small></span>
+            </div>
+            <span class="countdown__separator" aria-hidden="true"></span>
+            <div class="countdown__cell">
+              <span class="countdown__number" id="cdHours">00</span>
+              <span class="countdown__label">时<small>HOURS</small></span>
+            </div>
+            <span class="countdown__separator" aria-hidden="true"></span>
+            <div class="countdown__cell">
+              <span class="countdown__number" id="cdMinutes">00</span>
+              <span class="countdown__label">分<small>MINUTES</small></span>
+            </div>
+            <span class="countdown__separator" aria-hidden="true"></span>
+            <div class="countdown__cell">
+              <span class="countdown__number" id="cdSeconds">00</span>
+              <span class="countdown__label">秒<small>SECONDS</small></span>
+            </div>
+          </div>
+          <span class="sr-only" id="countdownSr" aria-live="off"></span>
+        </div>
+
+        <div class="hero__actions intro-item" style="--i: 4">
+          <a class="btn btn--gold btn--magnetic" href="#blessings">
+            <span>开启五重祝愿</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="text-link" href="#fortune">
+            <span>抽一支新岁签</span>
+            <span class="text-link__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__meta container" aria-hidden="true">
+        <span>VOL. 01 <i></i> MMXXVII</span>
+        <span>2027.01.01 <i></i> FRIDAY</span>
+      </div>
+      <a class="scroll-cue" href="#prologue" aria-label="SCROLL TO DISCOVER · 向下探索 2027 新年祝福">
+        <span>SCROLL TO DISCOVER</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- 跑马灯 -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" aria-hidden="true">
+        <div class="ticker__group">
+          <span>HAPPY NEW YEAR 2027</span><i>✦</i>
+          <span class="ticker__outline">新岁启封</span><i>✦</i>
+          <span>A NEW LIGHT RISING</span><i>✦</i>
+          <span class="ticker__cn">向光而行 · 万事胜意</span><i>✦</i>
+        </div>
+        <div class="ticker__group">
+          <span>HAPPY NEW YEAR 2027</span><i>✦</i>
+          <span class="ticker__outline">新岁启封</span><i>✦</i>
+          <span>A NEW LIGHT RISING</span><i>✦</i>
+          <span class="ticker__cn">向光而行 · 万事胜意</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 01 序章 ============ -->
+    <section class="section prologue" id="prologue" aria-labelledby="prologue-title">
+      <div class="container">
+        <header class="section-bar" data-reveal>
+          <p class="kicker">
+            <span class="kicker__num">01</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span>OVERTURE</span>
+            <span class="kicker__dot" aria-hidden="true">·</span>
+            <span class="kicker__cn">序章</span>
+          </p>
+          <p class="section-bar__meta">2026 <span aria-hidden="true">→</span> 2027</p>
+        </header>
+
+        <div class="prologue__grid">
+          <div class="prologue__hero">
+            <p class="eyebrow-label" data-reveal>THE FIRST WORD OF A NEW YEAR</p>
+            <h2 class="display prologue__title" id="prologue-title">
+              <span class="display__line" data-reveal>把过往，</span>
+              <span class="display__line display__line--indent" data-reveal style="--delay: .1s">写成<span class="accent">序章</span>。</span>
+            </h2>
+            <p class="prologue__en" data-reveal style="--delay: .15s">A new chapter,<br><em>written in light.</em></p>
+            <div class="prologue__stamp" data-reveal style="--delay: .22s" aria-hidden="true">
+              <span>新岁</span>
+              <small>2027 · MMXXVII</small>
+            </div>
+          </div>
+
+          <div class="prologue__copy">
+            <p class="prologue__lead" data-reveal>时间从不回答，<br>它只把新的白昼，轻轻交到你手里。</p>
+            <p data-reveal>过去这一年，你或许见过凌晨的灯火，也曾在某个瞬间被温柔接住。那些走过的路、爱过的人、未竟的心愿，都不是徒劳——它们沉淀成你眼底的光，把你送到 2027 的门前。</p>
+            <blockquote class="prologue__quote" data-reveal>
+              <span class="prologue__quote-mark" aria-hidden="true">“</span>
+              <p>愿旧岁所有遗憾，<br>都是新岁惊喜的序笔。</p>
+            </blockquote>
+            <div class="prologue__pillars" data-reveal>
+              <article class="pillar">
+                <span class="pillar__num">01</span>
+                <div>
+                  <h3>致过往</h3>
+                  <p>感恩每一次相遇，也感谢那个没有放弃的自己。</p>
+                </div>
+              </article>
+              <article class="pillar">
+                <span class="pillar__num">02</span>
+                <div>
+                  <h3>致当下</h3>
+                  <p>把今天过好，就是给未来最好的回信。</p>
+                </div>
+              </article>
+              <article class="pillar">
+                <span class="pillar__num">03</span>
+                <div>
+                  <h3>致未来</h3>
+                  <p>带着热爱出发，去遇见更辽阔的世界。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 五重祝愿 ============ -->
+    <section class="section blessings" id="blessings" aria-labelledby="blessings-title">
+      <div class="container">
+        <header class="section-bar" data-reveal>
+          <p class="kicker">
+            <span class="kicker__num">02</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span>FIVE WISHES</span>
+            <span class="kicker__dot" aria-hidden="true">·</span>
+            <span class="kicker__cn">五愿</span>
+          </p>
+          <p class="section-bar__meta">FIVE BLESSINGS <span aria-hidden="true">✦</span> ONE BRIGHT YEAR</p>
+        </header>
+
+        <div class="blessings__intro">
+          <h2 class="section-title" id="blessings-title" data-reveal>五重祝愿，<span class="accent">照亮新岁。</span></h2>
+          <p class="section-intro" data-reveal style="--delay: .1s">把最真诚的心意，交给风，交给星，交给即将展开的 2027。<br class="desktop-only">轻触星辰，选一份属于你的新年祝愿。</p>
+        </div>
+
+        <div class="blessings__stage">
+          <div class="constellation" data-reveal>
+            <div class="constellation__aura" aria-hidden="true"></div>
+            <div class="constellation__ring constellation__ring--outer" aria-hidden="true"></div>
+            <div class="constellation__ring constellation__ring--inner" aria-hidden="true"></div>
+            <div class="constellation__axis constellation__axis--x" aria-hidden="true"></div>
+            <div class="constellation__axis constellation__axis--y" aria-hidden="true"></div>
+            <div class="constellation__core" aria-hidden="true">
+              <span class="core__index" id="coreIndex">01</span>
+              <span class="core__char" id="coreChar">自</span>
+              <span class="core__en" id="coreEn">STILLNESS</span>
+            </div>
+
+            <div class="constellation__nodes" id="blessingTabs" role="tablist" aria-label="选择一份新年祝愿">
+              <button class="star-node" id="blessing-tab-0" type="button" role="tab" aria-selected="true" aria-controls="blessingsPanel" tabindex="0" data-blessing="0" style="--x: 0%; --y: -43%;">
+                <svg class="star-node__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg>
+                <span>自在</span>
+              </button>
+              <button class="star-node" id="blessing-tab-1" type="button" role="tab" aria-selected="false" aria-controls="blessingsPanel" tabindex="-1" data-blessing="1" style="--x: 40.9%; --y: -13.3%;">
+                <svg class="star-node__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg>
+                <span>丰盈</span>
+              </button>
+              <button class="star-node" id="blessing-tab-2" type="button" role="tab" aria-selected="false" aria-controls="blessingsPanel" tabindex="-1" data-blessing="2" style="--x: 25.3%; --y: 34.8%;">
+                <svg class="star-node__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg>
+                <span>勇敢</span>
+              </button>
+              <button class="star-node" id="blessing-tab-3" type="button" role="tab" aria-selected="false" aria-controls="blessingsPanel" tabindex="-1" data-blessing="3" style="--x: -25.3%; --y: 34.8%;">
+                <svg class="star-node__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg>
+                <span>相逢</span>
+              </button>
+              <button class="star-node" id="blessing-tab-4" type="button" role="tab" aria-selected="false" aria-controls="blessingsPanel" tabindex="-1" data-blessing="4" style="--x: -40.9%; --y: -13.3%;">
+                <svg class="star-node__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg>
+                <span>平安</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="blessings__panel" id="blessingsPanel" role="tabpanel" aria-labelledby="blessing-tab-0" data-reveal style="--delay: .12s">
+            <span class="panel__watermark" id="panelIndex" aria-hidden="true">01</span>
+            <p class="panel__en" id="panelEn">STILLNESS</p>
+            <h3 class="panel__title" id="panelTitle">自在</h3>
+            <p class="panel__poem" id="panelPoem">愿你心有旷野，步履从容，<br>不被世界定义，只向内心生长。</p>
+            <p class="panel__desc" id="panelDesc">在自己的时区里，不慌不忙。允许一切发生，也允许自己成为任何想成为的模样。</p>
+            <div class="panel__footer">
+              <ul class="panel__tags" id="panelTags" aria-label="这份祝愿的关键词">
+                <li>松弛</li><li>自由</li><li>从心</li>
+              </ul>
+              <span class="panel__hint" aria-hidden="true">← → 切换祝愿</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 长信 ============ -->
+    <section class="section letter" id="letter" aria-labelledby="letter-title">
+      <div class="container">
+        <header class="section-bar" data-reveal>
+          <p class="kicker">
+            <span class="kicker__num">03</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span>A LETTER TO 2027</span>
+            <span class="kicker__dot" aria-hidden="true">·</span>
+            <span class="kicker__cn">长信</span>
+          </p>
+          <p class="section-bar__meta">SEALED IN 2026 <span aria-hidden="true">✦</span> OPENED IN 2027</p>
+        </header>
+
+        <div class="letter__grid">
+          <div class="letter__intro">
+            <p class="eyebrow-label" data-reveal>TO THE FUTURE YOU</p>
+            <h2 class="section-title letter__title" id="letter-title" data-reveal>见字如面，<br><span class="accent">展信舒颜。</span></h2>
+            <p class="letter__lead" data-reveal style="--delay: .1s">有些话，适合写在一年将尽的时候。<br>给 2027 的你，也给此刻认真生活的你。</p>
+
+            <div class="letter__envelope-wrap" data-reveal style="--delay: .18s">
+              <div class="envelope" id="envelope" aria-hidden="true">
+                <div class="envelope__back"></div>
+                <div class="envelope__note">
+                  <span>2027</span>
+                  <small>FOR YOU</small>
+                </div>
+                <div class="envelope__front"></div>
+                <div class="envelope__flap"></div>
+                <div class="envelope__seal"><span>2027</span></div>
+              </div>
+              <p class="letter__envelope-caption">SEALED WITH LIGHT · 2026 → 2027</p>
+            </div>
+
+            <button class="btn btn--gold letter__toggle" id="letterToggle" type="button" aria-expanded="false" aria-controls="letterPaper" data-reveal style="--delay: .22s">
+              <span id="letterToggleText">拆开这封信</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5 12 13l8-5.5M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+            </button>
+          </div>
+
+          <article class="letter__paper" id="letterPaper" aria-labelledby="letter-paper-title">
+            <div class="letter__paper-inner" id="letterPaperInner">
+              <header class="paper__head">
+                <p><span>TO:</span> 2027 的你</p>
+                <div class="paper__stamp" aria-hidden="true">
+                  <span>新岁</span>
+                  <small>2027</small>
+                </div>
+              </header>
+
+              <p class="paper__salute" id="letter-paper-title">亲爱的你：</p>
+              <p>见字如面。</p>
+              <p>当你读到这封信，2027 已经站在你面前。此刻的你，也许正满怀期待，也许只是如常地度过一个清晨。无论如何，谢谢你又认真走过了一年。</p>
+              <p>新的一年，不必急着成为谁。慢一点没关系，绕一点路也没关系。请继续相信那些微小的坚持：早睡一点，多读一页书，多见一个想见的人，多去一个没去过的地方。它们会在某一天，悄悄连成你想要的答案。</p>
+              <p>愿你在热闹里保持清醒，在孤独里保有温柔；愿你有披荆斩棘的锋芒，也有随时停下来的底气。愿你所爱之人常伴左右，所念之事皆有回音。</p>
+              <p class="paper__accent">2027，请尽情生活，尽情发光。</p>
+              <p class="paper__ps">P.S. 如果此刻你正处在低谷，请记得：冬天不是终点，它只是春天在蓄力。</p>
+
+              <footer class="paper__signature">
+                <span>—— 来自 2026 年冬夜的祝福</span>
+                <em>With all my light,</em>
+                <strong>LUMEN</strong>
+              </footer>
+
+              <div class="paper__postmark" aria-hidden="true">
+                <span>2027</span>
+                <small>JAN · 01</small>
+              </div>
+            </div>
+
+            <div class="letter__veil" aria-hidden="true">
+              <div class="veil__mark">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg>
+                <span>2027</span>
+              </div>
+              <p class="veil__en">A LETTER SEALED IN TIME</p>
+              <p class="veil__cn">一封写给未来的信<br>等你亲手拆开</p>
+              <span class="veil__hint">点击「拆开这封信」</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 新年签 ============ -->
+    <section class="section fortune" id="fortune" aria-labelledby="fortune-title">
+      <div class="container">
+        <header class="section-bar" data-reveal>
+          <p class="kicker">
+            <span class="kicker__num">04</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span>FORTUNE SLIP</span>
+            <span class="kicker__dot" aria-hidden="true">·</span>
+            <span class="kicker__cn">新年签</span>
+          </p>
+          <p class="section-bar__meta">TWELVE WISHES <span aria-hidden="true">✦</span> ONE LUCKY DRAW</p>
+        </header>
+
+        <div class="fortune__intro">
+          <h2 class="section-title" id="fortune-title" data-reveal>抽一支新岁签，<span class="accent">接住 2027 的好运。</span></h2>
+          <p class="section-intro" data-reveal style="--delay: .1s">静心三秒，在心中默念一个愿望。让这一纸签文，成为新岁的第一声回响。</p>
+        </div>
+
+        <div class="fortune__layout">
+          <div class="fortune__visual" id="fortuneStage" data-reveal>
+            <div class="fortune__scene">
+              <div class="fortune__deck" aria-hidden="true">
+                <div class="deck-card deck-card--one"></div>
+                <div class="deck-card deck-card--two"></div>
+                <div class="deck-card deck-card--three"></div>
+              </div>
+
+              <div class="fortune-card" id="fortuneCard" role="img" aria-label="尚未抽取的 2027 新岁签">
+                <div class="fortune-card__inner" id="fortuneCardInner" aria-hidden="true">
+                  <div class="fortune-card__face fortune-card__back">
+                    <span class="fortune-card__brand">LUMEN · 2027</span>
+                    <span class="fortune-card__back-cn">新岁签</span>
+                    <svg class="fortune-card__back-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg>
+                    <span class="fortune-card__back-en">FORTUNE OF LIGHT</span>
+                  </div>
+
+                  <div class="fortune-card__face fortune-card__front">
+                    <div class="fortune-card__top">
+                      <span>2027 新岁签</span>
+                      <span class="fortune-card__seal">上上签</span>
+                    </div>
+                    <p class="fortune-card__no">第 <span id="fortuneNo">01</span> 签</p>
+                    <h3 class="fortune-card__title"><span id="fortuneTitle">光启</span><small id="fortuneEn">THE DAWN</small></h3>
+                    <div class="fortune-card__divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+                    <p class="fortune-card__poem" id="fortunePoem">长夜尽头星初上，新程自此皆明朗。
+愿君乘风向远山，一路繁花共天光。</p>
+                    <div class="fortune-card__bottom">
+                      <div class="fortune-card__tags" id="fortuneCardTags"><span>#破晓</span><span>#高升</span><span>#如意</span></div>
+                      <span class="fortune-card__mini-seal">吉</span>
+                    </div>
+                    <p class="fortune-card__foot">LUMEN · A WISH FOR YOUR 2027</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fortune__controls">
+              <button class="btn btn--gold" id="drawFortuneBtn" type="button">
+                <span id="drawFortuneLabel">抽取新年签</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5 12 13l8-5.5M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+              </button>
+              <button class="btn btn--ghost" id="saveFortuneBtn" type="button" hidden>
+                <span>保存此签</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              </button>
+            </div>
+            <p class="fortune__hint" id="fortuneHint">轻触「抽取新年签」，让新岁给你一个温柔的暗示。</p>
+          </div>
+
+          <div class="fortune__reading-wrap">
+            <p class="fortune__lead" data-reveal>十二支签，十二种美好的可能。<br>无论抽到哪一支，都是 2027 写给你的第一封情书。</p>
+            <div class="reading" id="fortuneReading" aria-live="polite" data-reveal style="--delay: .08s">
+              <p class="reading__label" id="readingLabel">等待启签 · A WISH AWAITS</p>
+              <h3 class="reading__title" id="readingTitle">静心，然后抽取你的新岁签</h3>
+              <p class="reading__text" id="readingText">把心愿默念三遍，让这一纸签文，接住你所有的期待。</p>
+              <dl class="reading__facts" id="readingFacts" hidden>
+                <div><dt>宜</dt><dd id="readingYi">—</dd></div>
+                <div><dt>忌</dt><dd id="readingJi">—</dd></div>
+                <div><dt>幸运色</dt><dd id="readingColor">—</dd></div>
+              </dl>
+            </div>
+            <p class="fortune__note" data-reveal>新岁签是一份新年的仪式感，愿它成为你开启 2027 的一束微光。 <span aria-hidden="true">✦</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 心愿星河 ============ -->
+    <section class="section wishes" id="wishes" aria-labelledby="wishes-title">
+      <div class="container">
+        <header class="section-bar" data-reveal>
+          <p class="kicker">
+            <span class="kicker__num">05</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span>WISH UPON A STAR</span>
+            <span class="kicker__dot" aria-hidden="true">·</span>
+            <span class="kicker__cn">心愿星河</span>
+          </p>
+          <p class="section-bar__meta">WRITE IT DOWN <span aria-hidden="true">✦</span> LET IT SHINE</p>
+        </header>
+
+        <div class="wishes__intro">
+          <h2 class="section-title" id="wishes-title" data-reveal>把心愿，<span class="accent">写进 2027 的星空。</span></h2>
+          <p class="section-intro" data-reveal style="--delay: .1s">每一颗星，都是一份认真许下的期待。<br class="desktop-only">写下来，让它在新岁夜空里亮起。</p>
+        </div>
+
+        <div class="wishes__layout">
+          <div class="wishes__composer" data-reveal>
+            <div class="wish-form__fallback">
+              <span aria-hidden="true">✦</span>
+              <p>写下心愿需要开启 JavaScript。<br>你仍可以读一读下面的心愿，把祝福留在心里。</p>
+            </div>
+            <form class="wish-form" id="wishForm" novalidate>
+              <p class="wish-form__eyebrow">A WISH FOR 2027</p>
+              <h3 class="wish-form__title">写下你的新年心愿</h3>
+
+              <div class="field">
+                <label for="wishName">你的名字 <span>选填</span></label>
+                <input id="wishName" name="wishName" type="text" maxlength="12" autocomplete="nickname" placeholder="如何称呼你？">
+              </div>
+
+              <div class="field">
+                <div class="field__label-row">
+                  <label for="wishText">你的 2027 心愿</label>
+                  <span class="field__counter" id="wishCharCount" aria-hidden="true">0 / 60</span>
+                </div>
+                <textarea id="wishText" name="wishText" rows="3" maxlength="60" placeholder="愿 2027 的你，……" aria-describedby="wishError wishPrivacy"></textarea>
+                <p class="field__error" id="wishError" role="alert" hidden></p>
+              </div>
+
+              <fieldset class="tag-field">
+                <legend>为心愿选一束光</legend>
+                <div class="tag-field__list" id="wishTags">
+                  <button type="button" class="wish-tag" data-tag="平安" aria-pressed="true" style="--dot: #8ce9d6;">平安</button>
+                  <button type="button" class="wish-tag" data-tag="热爱" aria-pressed="false" style="--dot: #ffab8c;">热爱</button>
+                  <button type="button" class="wish-tag" data-tag="上岸" aria-pressed="false" style="--dot: #eed09a;">上岸</button>
+                  <button type="button" class="wish-tag" data-tag="暴富" aria-pressed="false" style="--dot: #ffe177;">暴富</button>
+                  <button type="button" class="wish-tag" data-tag="遇见" aria-pressed="false" style="--dot: #f3a6ca;">遇见</button>
+                  <button type="button" class="wish-tag" data-tag="自由" aria-pressed="false" style="--dot: #b4adff;">自由</button>
+                  <button type="button" class="wish-tag" data-tag="健康" aria-pressed="false" style="--dot: #9fe0a9;">健康</button>
+                  <button type="button" class="wish-tag" data-tag="团圆" aria-pressed="false" style="--dot: #ffc583;">团圆</button>
+                </div>
+              </fieldset>
+
+              <button class="btn btn--gold wish-form__submit" type="submit">
+                <span>点亮我的心愿星</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg>
+              </button>
+              <p class="wish-form__privacy" id="wishPrivacy"><span aria-hidden="true">✦</span> 你的心愿只珍藏在这台设备的浏览器里，不会上传到任何服务器。</p>
+            </form>
+          </div>
+
+          <div class="wishes__sky" data-reveal style="--delay: .12s">
+            <div class="wish-sky__head">
+              <span class="wish-sky__eyebrow">THE WISH CONSTELLATION</span>
+              <span class="wish-sky__count"><strong id="wishCount">8</strong> 颗星已点亮</span>
+            </div>
+            <div class="wish-sky__canvas-wrap" id="wishSkyWrap">
+              <canvas id="wishCanvas" class="wish-sky__canvas" aria-label="心愿星空，每一颗星代表一个心愿。下方心愿墙列出了全部心愿。"></canvas>
+              <div class="wish-sky__tooltip" id="wishTooltip" role="status" aria-live="polite"></div>
+              <div class="wish-sky__corner wish-sky__corner--tl" aria-hidden="true"></div>
+              <div class="wish-sky__corner wish-sky__corner--br" aria-hidden="true"></div>
+            </div>
+            <div class="wish-sky__foot">
+              <span><i aria-hidden="true">✦</i> 靠近一颗星，听见它的心愿</span>
+              <span aria-hidden="true">2027 · WISHES ALIGHT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wish-wall__head" data-reveal>
+          <h3>此刻，星河有声</h3>
+          <p id="wishWallCount">8 个心愿正在发光</p>
+        </div>
+        <div class="wish-wall" id="wishWall" aria-live="polite">
+          <article class="wish-card" style="--star-color: #8ce9d6;">
+            <div class="wish-card__top"><span class="wish-card__tag">#平安</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg></div>
+            <p class="wish-card__text">愿所爱之人平安喜乐，岁岁常相见。</p>
+            <footer class="wish-card__foot"><span>— 晚风</span><small>WISH · 2027</small></footer>
+          </article>
+          <article class="wish-card" style="--star-color: #b4adff;">
+            <div class="wish-card__top"><span class="wish-card__tag">#自由</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg></div>
+            <p class="wish-card__text">2027，去更远的地方，成为更亮的光。</p>
+            <footer class="wish-card__foot"><span>— 山止川行</span><small>WISH · 2027</small></footer>
+          </article>
+          <article class="wish-card" style="--star-color: #eed09a;">
+            <div class="wish-card__top"><span class="wish-card__tag">#上岸</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg></div>
+            <p class="wish-card__text">一研为定，顺利上岸！</p>
+            <footer class="wish-card__foot"><span>— Yuki</span><small>WISH · 2027</small></footer>
+          </article>
+          <article class="wish-card" style="--star-color: #ffe177;">
+            <div class="wish-card__top"><span class="wish-card__tag">#暴富</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg></div>
+            <p class="wish-card__text">钱包鼓鼓，快乐多多，天天都有好心情。</p>
+            <footer class="wish-card__foot"><span>— 一颗橘子</span><small>WISH · 2027</small></footer>
+          </article>
+          <article class="wish-card" style="--star-color: #f3a6ca;">
+            <div class="wish-card__top"><span class="wish-card__tag">#遇见</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg></div>
+            <p class="wish-card__text">愿有岁月可回首，且以深情共白头。</p>
+            <footer class="wish-card__foot"><span>— 南枝</span><small>WISH · 2027</small></footer>
+          </article>
+          <article class="wish-card" style="--star-color: #ffc583;">
+            <div class="wish-card__top"><span class="wish-card__tag">#团圆</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg></div>
+            <p class="wish-card__text">家人闲坐，灯火可亲，平安顺遂。</p>
+            <footer class="wish-card__foot"><span>— 小满</span><small>WISH · 2027</small></footer>
+          </article>
+          <article class="wish-card" style="--star-color: #ffab8c;">
+            <div class="wish-card__top"><span class="wish-card__tag">#热爱</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg></div>
+            <p class="wish-card__text">保持热爱，奔赴下一场山海。</p>
+            <footer class="wish-card__foot"><span>— 北岛来信</span><small>WISH · 2027</small></footer>
+          </article>
+          <article class="wish-card" style="--star-color: #9fe0a9;">
+            <div class="wish-card__top"><span class="wish-card__tag">#健康</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/></svg></div>
+            <p class="wish-card__text">早睡早起，身体棒棒，勇敢做自己。</p>
+            <footer class="wish-card__foot"><span>— 青禾</span><small>WISH · 2027</small></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 终章 ============ -->
+    <section class="finale" id="finale" aria-labelledby="finale-title">
+      <canvas id="fireworksCanvas" class="finale__canvas" aria-hidden="true"></canvas>
+      <div class="finale__aura" aria-hidden="true"></div>
+
+      <div class="finale__inner container">
+        <header class="section-bar section-bar--centered" data-reveal>
+          <p class="kicker">
+            <span class="kicker__num">06</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span>EPILOGUE</span>
+            <span class="kicker__dot" aria-hidden="true">·</span>
+            <span class="kicker__cn">终章</span>
+          </p>
+        </header>
+
+        <p class="finale__eyebrow" data-reveal>THE NIGHT IS YOURS</p>
+        <h2 class="finale__title" id="finale-title" data-reveal style="--delay: .05s">
+          <span>新年</span><span class="finale__title-accent">快乐</span>
+        </h2>
+        <p class="finale__en" data-reveal style="--delay: .1s">HAPPY NEW YEAR · 2027</p>
+        <p class="finale__blessing" data-reveal style="--delay: .15s">愿你在新的一年，<br>所求皆如愿，所行化坦途。</p>
+
+        <div class="finale__actions" data-reveal style="--delay: .2s">
+          <button class="btn btn--gold" id="fireworksBtn" type="button">
+            <span id="fireworksBtnLabel">点亮夜空</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8M12 8.5A3.5 3.5 0 1 1 12 15.5a3.5 3.5 0 0 1 0-7Z"/></svg>
+          </button>
+          <button class="btn btn--ghost" id="copyWishBtn" type="button">
+            <span>复制这份祝福</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+          </button>
+        </div>
+        <p class="finale__hint" data-reveal style="--delay: .25s">轻触「点亮夜空」，让烟花替你说一声：新年快乐。</p>
+      </div>
+
+      <div class="finale__foot" aria-hidden="true">
+        <span>2027.01.01</span>
+        <span>A BRIGHTER YEAR BEGINS</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__main">
+        <div class="site-footer__brand">
+          <a class="brand brand--footer" href="#home" aria-label="LUMEN 2027 · 返回首页">
+            <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z"/>
+            </svg>
+            <span class="brand__name">LUMEN</span>
+            <span class="brand__year">2027</span>
+          </a>
+          <p>愿每一年，都有向光而行的勇气。</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="页脚导航">
+          <a href="#prologue">序章</a>
+          <a href="#blessings">五愿</a>
+          <a href="#letter">长信</a>
+          <a href="#fortune">新年签</a>
+          <a href="#wishes">心愿</a>
+          <a href="#finale">终章</a>
+        </nav>
+        <a class="site-footer__github" href="https://github.com/zhangtianyuan120220/new-year" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.84c.85 0 1.7.12 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          <span>View on GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2027 LUMEN · 新岁启封</span>
+        <span>Designed with light &amp; crafted with care.</span>
+        <a href="#home">回到顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__star" aria-hidden="true">✦</span>
+    <span id="toastText"></span>
+  </div>
+
+  <noscript>
+    <style>
+      .loader, .cosmos, .site-header, .mobile-menu, .scroll-progress, .toast { display: none !important; }
+      .js-only { display: none !important; }
+    </style>
+  </noscript>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/scene.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

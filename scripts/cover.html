@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>LUMEN 2027 · 光启新元 — 分享封面</title>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #060812; }
+    body { font-family: "Noto Serif SC", serif; color: #f8f1e4; }
+    .cover {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 650px 390px at 50% 36%, rgba(236, 201, 141, 0.17), transparent 68%),
+        radial-gradient(ellipse 420px 340px at 92% 102%, rgba(180, 173, 255, 0.13), transparent 70%),
+        radial-gradient(ellipse 430px 330px at 3% 95%, rgba(140, 233, 214, 0.10), transparent 72%),
+        linear-gradient(135deg, #0e1630 0%, #070b18 48%, #100d19 100%);
+      isolation: isolate;
+    }
+    .stars { position: absolute; inset: 0; z-index: 0; }
+    .star-dot {
+      position: absolute; border-radius: 50%;
+      background: #f6e2b7;
+      box-shadow: 0 0 7px rgba(246, 226, 183, 0.62);
+    }
+    .glow {
+      position: absolute; z-index: 0; border-radius: 50%;
+      filter: blur(60px); pointer-events: none;
+    }
+    .glow--amber { width: 360px; height: 250px; left: 420px; top: 80px; background: rgba(236, 201, 141, 0.11); }
+    .glow--violet { width: 320px; height: 280px; left: 910px; top: 380px; background: rgba(180, 173, 255, 0.10); }
+    .glow--jade { width: 300px; height: 220px; left: -110px; top: 420px; background: rgba(140, 233, 214, 0.08); }
+    .ghost {
+      position: absolute; left: 0; right: 0; top: 112px; z-index: 0;
+      text-align: center; white-space: nowrap;
+      font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 530px; line-height: 1;
+      letter-spacing: 0.01em; color: rgba(236, 201, 141, 0.032);
+      -webkit-text-stroke: 1px rgba(236, 201, 141, 0.09);
+      user-select: none;
+    }
+    .orbit {
+      position: absolute; z-index: 0; border-radius: 50%;
+      border: 1px solid rgba(236, 201, 141, 0.11);
+      width: 1120px; height: 470px; left: 40px; top: 80px;
+      transform: rotate(-12deg);
+    }
+    .orbit--two { width: 960px; height: 560px; left: 120px; top: 36px; transform: rotate(32deg); border-color: rgba(180, 173, 255, 0.075); }
+    .frame { position: absolute; z-index: 3; pointer-events: none; }
+    .frame--outer { inset: 26px; border: 1px solid rgba(236, 201, 141, 0.46); }
+    .frame--inner { inset: 38px; border: 1px solid rgba(236, 201, 141, 0.15); }
+    .corner { position: absolute; z-index: 4; width: 42px; height: 42px; }
+    .corner::before, .corner::after { content: ""; position: absolute; background: rgba(236, 201, 141, 0.74); }
+    .corner::before { width: 42px; height: 2px; top: 0; }
+    .corner::after { width: 2px; height: 42px; left: 0; }
+    .corner--tl { left: 38px; top: 38px; }
+    .corner--tr { right: 38px; top: 38px; transform: scaleX(-1); }
+    .corner--bl { left: 38px; bottom: 38px; transform: scaleY(-1); }
+    .corner--br { right: 38px; bottom: 38px; transform: scale(-1, -1); }
+
+    .content { position: relative; z-index: 2; height: 100%; padding: 48px 86px 44px; display: flex; flex-direction: column; align-items: center; }
+    .topline {
+      display: flex; align-items: center; gap: 18px;
+      font-family: "Manrope", sans-serif; font-weight: 600; font-size: 15px;
+      letter-spacing: 0.42em; color: rgba(236, 201, 141, 0.86);
+      padding-left: 0.42em;
+    }
+    .topline i { display: block; width: 52px; height: 1px; background: rgba(236, 201, 141, 0.48); }
+    .emblem { margin-top: 26px; height: 30px; display: flex; align-items: center; justify-content: center; }
+    .emblem svg { width: 28px; height: 28px; filter: drop-shadow(0 0 12px rgba(236, 201, 141, 0.55)); }
+    h1 {
+      margin: 8px 0 0; padding-left: 0.125em;
+      font-family: "Noto Serif SC", serif; font-weight: 600;
+      font-size: 156px; line-height: 1.13; letter-spacing: 0.125em;
+      background: linear-gradient(180deg, #fff6e4 4%, #f0d29d 53%, #b98a50 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 12px 38px rgba(0, 0, 0, 0.45));
+      white-space: nowrap;
+    }
+    .lead {
+      margin: 10px 0 0; padding-left: 0.28em;
+      font-family: "Noto Serif SC", serif; font-weight: 500;
+      font-size: 35px; line-height: 1.5; letter-spacing: 0.28em;
+      color: #f8f1e4;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+    }
+    .rule { display: flex; align-items: center; gap: 16px; margin-top: 13px; width: 380px; justify-content: center; }
+    .rule span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(236, 201, 141, 0.5)); }
+    .rule span:last-child { background: linear-gradient(90deg, rgba(236, 201, 141, 0.5), transparent); }
+    .rule svg { width: 13px; height: 13px; flex: none; }
+    .meta {
+      margin: 14px 0 0; padding-left: 0.22em;
+      font-family: "Noto Sans SC", sans-serif; font-weight: 400;
+      font-size: 18px; line-height: 1.6; letter-spacing: 0.22em;
+      color: rgba(236, 201, 141, 0.74);
+    }
+    .footer {
+      position: absolute; left: 86px; right: 86px; bottom: 50px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: "Manrope", "Noto Sans SC", sans-serif; font-weight: 500;
+      font-size: 13px; letter-spacing: 0.2em; color: rgba(248, 241, 228, 0.42);
+    }
+    .footer b { font-weight: 600; color: rgba(236, 201, 141, 0.7); letter-spacing: 0.28em; }
+    .spark { position: absolute; z-index: 2; pointer-events: none; }
+    .spark--one { left: 170px; top: 138px; width: 28px; height: 28px; opacity: 0.78; }
+    .spark--two { right: 162px; top: 446px; width: 20px; height: 20px; opacity: 0.7; }
+    .spark--three { left: 230px; top: 478px; width: 13px; height: 13px; opacity: 0.55; }
+    .spark--four { right: 228px; top: 130px; width: 16px; height: 16px; opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <main class="cover">
+    <div class="glow glow--amber"></div>
+    <div class="glow glow--violet"></div>
+    <div class="glow glow--jade"></div>
+    <div class="stars" id="stars"></div>
+    <div class="orbit"></div>
+    <div class="orbit orbit--two"></div>
+    <div class="ghost">2027</div>
+
+    <div class="frame frame--outer"></div>
+    <div class="frame frame--inner"></div>
+    <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
+    <span class="corner corner--bl"></span><span class="corner corner--br"></span>
+
+    <svg class="spark spark--one" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z" fill="#ecc98d"/></svg>
+    <svg class="spark spark--two" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z" fill="#b4adff"/></svg>
+    <svg class="spark spark--three" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z" fill="#8ce9d6"/></svg>
+    <svg class="spark spark--four" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z" fill="#f8f1e4"/></svg>
+
+    <div class="content">
+      <div class="topline"><i></i><span>MMXXVII · HAPPY NEW YEAR</span><i></i></div>
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z" fill="#ecc98d"/></svg>
+      </div>
+      <h1>光启新元</h1>
+      <p class="lead">新岁，向光而行。</p>
+      <div class="rule" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z" fill="#ecc98d"/></svg>
+        <span></span>
+      </div>
+      <p class="meta">五重祝愿 · 未来来信 · 新岁签 · 心愿星河</p>
+    </div>
+
+    <div class="footer">
+      <b>LUMEN · 2027</b>
+      <span>zhangtianyuan120220.github.io/new-year</span>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var holder = document.getElementById('stars');
+      var seed = 20270101;
+      function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+      for (var i = 0; i < 150; i++) {
+        var dot = document.createElement('span');
+        dot.className = 'star-dot';
+        dot.style.left = (rnd() * 100).toFixed(2) + '%';
+        dot.style.top = (rnd() * 100).toFixed(2) + '%';
+        var size = (rnd() * 1.7 + 0.5).toFixed(2);
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.opacity = (rnd() * 0.52 + 0.2).toFixed(2);
+        holder.appendChild(dot);
+      }
+    })();
+  </script>
+</body>
+</html>

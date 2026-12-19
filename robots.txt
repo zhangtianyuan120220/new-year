@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zhangtianyuan120220.github.io/new-year/sitemap.xml
