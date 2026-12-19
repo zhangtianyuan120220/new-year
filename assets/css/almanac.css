@@ -1,0 +1,1242 @@
+/* ==========================================================================
+   LUMEN 2027 · 06 2027 时光星历 / THE ALMANAC
+   Twelve moons, one long poem.
+   Scoped to .almanac — self-contained, token-driven, mobile-first.
+   ========================================================================== */
+
+@property --al-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3d6a0;
+}
+
+/* ---------- 1. Section shell ---------- */
+.section.almanac {
+  --al-accent: #f3d6a0;
+  --al-line: rgba(248, 241, 228, 0.11);
+  padding-block: clamp(62px, 5.8vw, 86px);
+  overflow-x: clip;
+  transition: --al-accent 0.7s var(--ease);
+}
+
+.almanac::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 48% at 21% 52%, color-mix(in srgb, var(--al-accent) 11%, transparent), transparent 72%),
+    radial-gradient(42% 40% at 83% 62%, rgba(236, 201, 141, 0.05), transparent 72%);
+}
+
+/* ---------- 2. Heading ---------- */
+.almanac .section-bar {
+  margin-bottom: clamp(24px, 2.8vw, 40px);
+}
+
+.almanac__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.almanac__eyebrow {
+  margin-bottom: clamp(9px, 1vw, 14px);
+}
+
+.almanac__title {
+  text-wrap: balance;
+}
+
+.almanac__title-year {
+  display: inline-block;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.1em;
+  line-height: 0.86;
+  letter-spacing: 0.015em;
+  margin-inline: 0.06em 0.02em;
+  padding-right: 0.05em;
+  color: var(--gold);
+  background: linear-gradient(112deg, #fcf2dc 0%, #efd39e 48%, #c99c5c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-variant-numeric: lining-nums;
+}
+
+.almanac__head-side {
+  padding-bottom: clamp(2px, 0.5vw, 8px);
+}
+
+.almanac__intro {
+  max-width: 36em;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  color: rgba(248, 241, 228, 0.6);
+  text-wrap: pretty;
+}
+
+/* ---------- 3. Stage ---------- */
+.almanac__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 40px);
+  max-width: 720px;
+  margin: clamp(26px, 3vw, 42px) auto 0;
+}
+
+.almanac__dial-col {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 20px);
+  min-width: 0;
+}
+
+.almanac[data-almanac-ready="true"] .almanac__dial-col {
+  display: flex;
+}
+
+.almanac__panels {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .almanac__head {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: end;
+    gap: 24px clamp(28px, 4vw, 64px);
+  }
+}
+
+@media (min-width: 1080px) {
+  .almanac[data-almanac-ready="true"] .almanac__stage {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(32px, 4vw, 58px);
+    max-width: none;
+  }
+}
+
+/* ---------- 4. The moon dial ---------- */
+.almanac__dial {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.almanac__dial::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 52%,
+    color-mix(in srgb, var(--al-accent) 22%, transparent) 0%,
+    color-mix(in srgb, var(--al-accent) 8%, transparent) 40%,
+    transparent 70%
+  );
+  filter: blur(14px);
+  animation: almanacBreath 10s ease-in-out infinite;
+}
+
+.almanac__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.almanac__sky :is(circle, line, ellipse, path) {
+  vector-effect: non-scaling-stroke;
+}
+
+.almanac__ring {
+  fill: none;
+  stroke: rgba(236, 201, 141, 0.2);
+  stroke-width: 1px;
+}
+
+.almanac__ring--outer {
+  stroke: rgba(236, 201, 141, 0.32);
+}
+
+.almanac__ring--tickbase {
+  stroke: rgba(236, 201, 141, 0.08);
+}
+
+.almanac__ring--dash {
+  stroke: rgba(236, 201, 141, 0.2);
+  stroke-dasharray: 1.5 9;
+  stroke-linecap: round;
+}
+
+.almanac__ring--mid {
+  stroke: rgba(236, 201, 141, 0.075);
+}
+
+.almanac__ring--core-outer {
+  stroke: rgba(236, 201, 141, 0.28);
+}
+
+.almanac__ring--core-inner {
+  stroke: rgba(248, 241, 228, 0.07);
+}
+
+.almanac__track {
+  fill: none;
+  stroke: rgba(236, 201, 141, 0.28);
+  stroke-width: 1.1px;
+  stroke-dasharray: 1 6.4;
+  stroke-linecap: round;
+}
+
+.almanac__tick {
+  stroke: rgba(236, 201, 141, 0.26);
+  stroke-width: 0.9px;
+  stroke-linecap: round;
+}
+
+.almanac__tick--major {
+  stroke: rgba(251, 231, 189, 0.58);
+  stroke-width: 1.15px;
+}
+
+.almanac__orbit {
+  fill: none;
+  stroke: rgba(236, 201, 141, 0.16);
+  stroke-width: 1px;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 240px 240px;
+}
+
+.almanac__orbit--a {
+  animation: almanacOrbitA 88s linear infinite;
+}
+
+.almanac__orbit--b {
+  animation: almanacOrbitB 64s linear infinite;
+}
+
+.almanac__orbit ellipse {
+  fill: none;
+}
+
+.almanac__satellite {
+  fill: var(--al-accent);
+  stroke: none;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--al-accent) 70%, transparent));
+  transition: fill 0.7s var(--ease);
+}
+
+.almanac__satellite--b {
+  opacity: 0.75;
+}
+
+.almanac__spark {
+  fill: rgba(248, 241, 228, 0.62);
+  stroke: none;
+  animation: almanacTwinkle 4.8s ease-in-out infinite;
+}
+
+.almanac__sparkle {
+  fill: rgba(251, 231, 189, 0.74);
+  stroke: none;
+  animation: almanacTwinkle 5.8s ease-in-out infinite;
+}
+
+.almanac__arc {
+  fill: none;
+  stroke: var(--al-accent);
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 91.6667;
+  transition: stroke-dashoffset 1.05s var(--ease-out), stroke 0.7s var(--ease);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--al-accent) 65%, transparent));
+}
+
+.almanac__needle {
+  transform-box: view-box;
+  transform-origin: 240px 240px;
+  transform: rotate(calc(var(--al-index, 0) * 30deg));
+  transition: transform 1.05s var(--ease-out);
+}
+
+.almanac__needle-head {
+  fill: var(--gold-light);
+  stroke: none;
+}
+
+.almanac__needle-line {
+  stroke-width: 1.3px;
+  stroke-linecap: round;
+}
+
+/* ---------- 5. Dial core (big number + month) ---------- */
+.almanac__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 43.4%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.almanac__core::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 201, 141, 0.24);
+  background:
+    radial-gradient(circle at 35% 26%, rgba(255, 246, 224, 0.15), transparent 38%),
+    radial-gradient(circle at 50% 64%, color-mix(in srgb, var(--al-accent) 30%, transparent) 0%, transparent 68%),
+    linear-gradient(155deg, rgba(22, 29, 51, 0.94), rgba(7, 10, 20, 0.96) 72%);
+  box-shadow:
+    inset 0 0 0 5px rgba(248, 241, 228, 0.024),
+    inset 0 -22px 40px rgba(0, 0, 0, 0.42),
+    0 0 46px color-mix(in srgb, var(--al-accent) 20%, transparent);
+  transition: box-shadow 0.7s var(--ease), border-color 0.7s var(--ease);
+}
+
+.almanac__core::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 241, 228, 0.055);
+  pointer-events: none;
+}
+
+.almanac__core-top {
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: 2.1cqi;
+  line-height: 1;
+  letter-spacing: 0.36em;
+  padding-left: 0.36em;
+  color: rgba(236, 201, 141, 0.78);
+}
+
+.almanac__core-num {
+  margin-top: 1.8cqi;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 18.5cqi;
+  line-height: 0.84;
+  letter-spacing: 0.01em;
+  padding-inline: 0.06em;
+  color: var(--gold);
+  background: linear-gradient(180deg, #fff7e6 0%, #f4dcaa 42%, var(--al-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-variant-numeric: lining-nums;
+}
+
+.almanac__core-month {
+  margin-top: 1.5cqi;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 3.6cqi;
+  line-height: 1.2;
+  letter-spacing: 0.13em;
+  padding-left: 0.13em;
+  color: rgba(248, 241, 228, 0.94);
+  white-space: nowrap;
+}
+
+.almanac__core-en {
+  margin-top: 1.1cqi;
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: 1.95cqi;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: rgba(248, 241, 228, 0.58);
+  white-space: nowrap;
+}
+
+.almanac__core.is-switching .almanac__core-num {
+  animation: almanacCoreIn 0.6s var(--ease-out) both;
+}
+
+.almanac__core.is-switching .almanac__core-month {
+  animation: almanacCoreIn 0.6s var(--ease-out) 0.05s both;
+}
+
+.almanac__core.is-switching .almanac__core-en,
+.almanac__core.is-switching .almanac__core-top {
+  animation: almanacCoreFade 0.65s var(--ease-out) 0.08s both;
+}
+
+/* ---------- 6. Month nodes (tabs) ---------- */
+.almanac__nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.almanac__node {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 201, 141, 0.32);
+  border-color: color-mix(in srgb, var(--al-accent) 46%, transparent);
+  background:
+    radial-gradient(circle at 36% 28%, color-mix(in srgb, var(--al-accent) 17%, rgba(24, 32, 55, 0.96)), rgba(7, 11, 22, 0.95) 72%);
+  color: rgba(248, 241, 228, 0.82);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(248, 241, 228, 0.06);
+  transition:
+    transform 0.55s var(--ease-out),
+    border-color 0.45s var(--ease),
+    color 0.45s var(--ease),
+    background 0.55s var(--ease),
+    box-shadow 0.55s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.almanac__node[aria-selected="true"] {
+  color: #191208;
+  font-weight: 600;
+  border-color: rgba(255, 246, 226, 0.85);
+  background:
+    radial-gradient(circle at 34% 24%, #fff6e2 0%, var(--al-accent) 48%, color-mix(in srgb, var(--al-accent) 82%, #6b5330) 100%);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--al-accent) 15%, transparent),
+    0 0 34px color-mix(in srgb, var(--al-accent) 44%, transparent),
+    0 8px 22px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.almanac__node[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--al-accent) 45%, transparent);
+  pointer-events: none;
+  animation: almanacPulse 3.4s ease-out infinite;
+}
+
+.almanac__node:focus-visible {
+  z-index: 6;
+}
+
+@media (hover: hover) {
+  .almanac__node:not([aria-selected="true"]):hover {
+    color: #fff8ea;
+    border-color: var(--al-accent);
+    background:
+      radial-gradient(circle at 36% 28%, color-mix(in srgb, var(--al-accent) 32%, rgba(24, 32, 55, 0.96)), rgba(7, 11, 22, 0.95) 72%);
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+
+  .almanac__node[aria-selected="true"]:hover {
+    transform: translate(-50%, -50%) scale(1.13);
+  }
+}
+
+/* ---------- 7. Dial foot ---------- */
+.almanac__dial-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(100%, 440px);
+}
+
+.almanac__nav {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 201, 141, 0.28);
+  background: rgba(9, 13, 26, 0.5);
+  color: var(--gold);
+  transition:
+    background 0.4s var(--ease),
+    color 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    transform 0.4s var(--ease-out);
+}
+
+.almanac__nav svg {
+  width: 17px;
+  height: 17px;
+}
+
+.almanac__nav:active {
+  transform: scale(0.94);
+}
+
+.almanac__dial-hint {
+  flex: 1;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.16em;
+  color: rgba(248, 241, 228, 0.55);
+}
+
+.almanac__dial-hint kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  margin-inline: 1px;
+  border: 1px solid rgba(236, 201, 141, 0.3);
+  border-radius: 3px;
+  background: rgba(236, 201, 141, 0.06);
+  color: var(--gold);
+  font-family: var(--ui);
+  font-size: 9px;
+  letter-spacing: 0;
+  vertical-align: 1px;
+}
+
+.almanac__hint-touch {
+  display: none;
+}
+
+.almanac__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (hover: none), (max-width: 640px) {
+  .almanac__hint-desktop {
+    display: none;
+  }
+
+  .almanac__hint-touch {
+    display: inline;
+  }
+}
+
+@media (hover: hover) {
+  .almanac__nav:hover {
+    background: var(--gold-light);
+    color: #1a130a;
+    border-color: transparent;
+    box-shadow: 0 0 28px rgba(236, 201, 141, 0.28);
+  }
+}
+
+/* ---------- 8. Almanac page (panel) ---------- */
+html.js .almanac__panel {
+  display: none;
+}
+
+html.js .almanac__panel.is-active {
+  display: block;
+}
+
+.almanac__panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(22px, 2.3vw, 32px) clamp(20px, 2.6vw, 38px) clamp(18px, 1.9vw, 24px);
+  border: 1px solid rgba(236, 201, 141, 0.18);
+  border-radius: 3px;
+  background: linear-gradient(152deg, rgba(19, 26, 47, 0.84) 0%, rgba(10, 14, 28, 0.78) 48%, rgba(7, 11, 22, 0.88) 100%);
+  box-shadow: 0 34px 90px -34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(248, 241, 228, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.almanac__panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--al-accent) 26%, rgba(251, 231, 189, 0.75) 55%, transparent 100%);
+  opacity: 0.72;
+}
+
+.almanac__panel::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  top: -34%;
+  width: 58%;
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--al-accent) 18%, transparent) 0%, transparent 64%);
+  filter: blur(4px);
+}
+
+.almanac__corners {
+  position: absolute;
+  inset: 7px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    linear-gradient(rgba(236, 201, 141, 0.55), rgba(236, 201, 141, 0.55)) left top / 12px 1px no-repeat,
+    linear-gradient(rgba(236, 201, 141, 0.55), rgba(236, 201, 141, 0.55)) left top / 1px 12px no-repeat,
+    linear-gradient(rgba(236, 201, 141, 0.55), rgba(236, 201, 141, 0.55)) right top / 12px 1px no-repeat,
+    linear-gradient(rgba(236, 201, 141, 0.55), rgba(236, 201, 141, 0.55)) right top / 1px 12px no-repeat,
+    linear-gradient(rgba(236, 201, 141, 0.55), rgba(236, 201, 141, 0.55)) left bottom / 12px 1px no-repeat,
+    linear-gradient(rgba(236, 201, 141, 0.55), rgba(236, 201, 141, 0.55)) left bottom / 1px 12px no-repeat,
+    linear-gradient(rgba(236, 201, 141, 0.55), rgba(236, 201, 141, 0.55)) right bottom / 12px 1px no-repeat,
+    linear-gradient(rgba(236, 201, 141, 0.55), rgba(236, 201, 141, 0.55)) right bottom / 1px 12px no-repeat;
+}
+
+.almanac__watermark {
+  position: absolute;
+  right: clamp(84px, 8.5vw, 118px);
+  top: 0.02em;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(150px, 15vw, 208px);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--al-accent) 26%, transparent);
+  opacity: 0.8;
+}
+
+.almanac__panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: clamp(10px, 1.2vw, 14px);
+  border-bottom: 1px solid rgba(248, 241, 228, 0.09);
+}
+
+.almanac__panel-index {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.almanac__panel-en {
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+  color: var(--al-accent);
+}
+
+.almanac__slash {
+  font-family: var(--display);
+  font-size: 14px;
+  color: rgba(248, 241, 228, 0.32);
+}
+
+.almanac__panel-cn {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: rgba(248, 241, 228, 0.86);
+  white-space: nowrap;
+}
+
+.almanac__panel-count {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.almanac__count-total {
+  font-family: var(--ui);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(248, 241, 228, 0.55);
+}
+
+.almanac__lead {
+  margin-top: clamp(12px, 1.5vw, 18px);
+}
+
+.almanac__theme {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 3px;
+}
+
+.almanac__theme-word {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(42px, 4.1vw, 60px);
+  line-height: 1.05;
+  letter-spacing: 0.1em;
+  padding-right: 0.02em;
+  color: var(--al-accent);
+  background: linear-gradient(118deg, #fff7e6 0%, #f7e3bf 22%, var(--al-accent) 62%, var(--al-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 26px color-mix(in srgb, var(--al-accent) 22%, transparent));
+}
+
+.almanac__theme-en {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(14px, 1.35vw, 18px);
+  letter-spacing: 0.13em;
+  color: rgba(248, 241, 228, 0.52);
+  padding-bottom: clamp(5px, 0.55vw, 9px);
+  white-space: nowrap;
+}
+
+.almanac__poem {
+  position: relative;
+  margin-top: clamp(10px, 1.2vw, 15px);
+  padding-left: clamp(12px, 1.2vw, 18px);
+}
+
+.almanac__poem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  bottom: 0.5em;
+  width: 1px;
+  background: linear-gradient(180deg, var(--al-accent), transparent);
+  opacity: 0.68;
+}
+
+.almanac__poem p {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(16.5px, 1.42vw, 20px);
+  line-height: 1.92;
+  letter-spacing: 0.045em;
+  color: rgba(248, 241, 228, 0.94);
+  text-wrap: pretty;
+}
+
+.almanac__action {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin-top: clamp(10px, 1.15vw, 14px);
+  padding: 8px 14px 8px 12px;
+  border-left: 2px solid color-mix(in srgb, var(--al-accent) 75%, transparent);
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--al-accent) 11%, transparent) 0%, transparent 82%);
+}
+
+.almanac__action-label {
+  flex: none;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 9.5px;
+  letter-spacing: 0.26em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.almanac__action-text {
+  font-family: var(--serif);
+  font-size: clamp(13px, 1.02vw, 14px);
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  color: rgba(248, 241, 228, 0.85);
+}
+
+.almanac__dates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(13px, 1.45vw, 18px);
+  padding-top: clamp(11px, 1.2vw, 15px);
+  border-top: 1px solid rgba(248, 241, 228, 0.1);
+}
+
+.almanac__date {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "day weekday"
+    "name name";
+  justify-content: start;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  min-width: 0;
+  padding-inline: clamp(10px, 1.3vw, 20px);
+  border-left: 1px solid rgba(248, 241, 228, 0.09);
+}
+
+.almanac__date:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.almanac__date-day {
+  grid-area: day;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(23px, 2.05vw, 28px);
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  color: var(--gold-light);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.almanac__date-weekday {
+  grid-area: weekday;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(248, 241, 228, 0.58);
+  white-space: nowrap;
+}
+
+.almanac__date-name {
+  grid-area: name;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(12.5px, 1.02vw, 13.5px);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: rgba(248, 241, 228, 0.86);
+}
+
+.almanac__dos {
+  display: grid;
+  gap: 5px;
+  margin-top: clamp(11px, 1.25vw, 15px);
+}
+
+.almanac__do {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.almanac__do dt {
+  flex: none;
+}
+
+.almanac__do dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(12.5px, 0.98vw, 13px);
+  line-height: 1.75;
+  letter-spacing: 0.025em;
+  color: rgba(248, 241, 228, 0.72);
+}
+
+.almanac__seal {
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.almanac__seal--yi {
+  color: var(--gold);
+}
+
+.almanac__seal--ji {
+  color: rgba(248, 241, 228, 0.6);
+}
+
+.almanac__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 18px;
+  margin-top: clamp(11px, 1.2vw, 15px);
+  padding-top: clamp(9px, 1.05vw, 12px);
+  border-top: 1px solid rgba(248, 241, 228, 0.09);
+  font-family: var(--sans);
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: rgba(248, 241, 228, 0.76);
+}
+
+.almanac__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+.almanac__meta-label {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: rgba(248, 241, 228, 0.58);
+}
+
+.almanac__swatch {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--al-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--al-accent) 65%, transparent);
+}
+
+.almanac__meta-value {
+  color: rgba(248, 241, 228, 0.8);
+  white-space: nowrap;
+}
+
+.almanac__hex {
+  font-family: var(--ui);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: rgba(248, 241, 228, 0.58);
+}
+
+.almanac__meta-star {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* ---------- 9. Motion ---------- */
+@keyframes almanacBreath {
+  0%, 100% { opacity: 0.72; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes almanacOrbitA {
+  from { transform: rotate(-26deg); }
+  to { transform: rotate(334deg); }
+}
+
+@keyframes almanacOrbitB {
+  from { transform: rotate(32deg); }
+  to { transform: rotate(-328deg); }
+}
+
+@keyframes almanacTwinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes almanacPulse {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  70%, 100% { transform: scale(1.28); opacity: 0; }
+}
+
+@keyframes almanacCoreIn {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes almanacCoreFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes almanacPanelIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+html.js .almanac__panel.is-active .almanac__panel-head,
+html.js .almanac__panel.is-active .almanac__lead,
+html.js .almanac__panel.is-active .almanac__action,
+html.js .almanac__panel.is-active .almanac__dates,
+html.js .almanac__panel.is-active .almanac__dos,
+html.js .almanac__panel.is-active .almanac__meta {
+  animation: almanacPanelIn 0.7s var(--ease-out) both;
+}
+
+html.js .almanac__panel.is-active .almanac__panel-head { animation-delay: 0.02s; }
+html.js .almanac__panel.is-active .almanac__lead { animation-delay: 0.06s; }
+html.js .almanac__panel.is-active .almanac__action { animation-delay: 0.1s; }
+html.js .almanac__panel.is-active .almanac__dates { animation-delay: 0.14s; }
+html.js .almanac__panel.is-active .almanac__dos { animation-delay: 0.18s; }
+html.js .almanac__panel.is-active .almanac__meta { animation-delay: 0.22s; }
+
+/* ---------- 10. No-JS fallback: all twelve moons as a readable stack ---------- */
+html.no-js .almanac__dial-col,
+html:not(.js) .almanac__dial-col {
+  display: none;
+}
+
+html.no-js .almanac__panels,
+html:not(.js) .almanac__panels {
+  display: grid;
+  gap: 22px;
+}
+
+/* ---------- 11. Small screens ---------- */
+@media (max-width: 640px) {
+  .section.almanac {
+    padding-block: 60px;
+  }
+
+  .almanac .section-bar {
+    margin-bottom: 26px;
+  }
+
+  .almanac .section-bar__meta {
+    display: none;
+  }
+
+  .almanac__eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .almanac__title {
+    font-size: clamp(30px, 8.8vw, 38px);
+    line-height: 1.35;
+    letter-spacing: 0.05em;
+  }
+
+  .almanac__intro {
+    margin-top: 15px;
+    font-size: 13.5px;
+    line-height: 2;
+  }
+
+  .almanac__stage {
+    margin-top: 28px;
+    gap: 30px;
+  }
+
+  .almanac__dial-col {
+    gap: 12px;
+  }
+
+  .almanac__node {
+    width: 46px;
+    height: 46px;
+    font-size: 11px;
+  }
+
+  .almanac__dial-foot {
+    gap: 10px;
+  }
+
+  .almanac__dial-hint {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .almanac__panel {
+    padding: 22px 18px 18px;
+  }
+
+  .almanac__corners {
+    inset: 5px;
+  }
+
+  .almanac__watermark {
+    display: none;
+  }
+
+  .almanac__panel-head {
+    padding-bottom: 10px;
+  }
+
+  .almanac__lead {
+    margin-top: 13px;
+  }
+
+  .almanac__theme-word {
+    font-size: clamp(42px, 12vw, 52px);
+  }
+
+  .almanac__theme-en {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    padding-bottom: 5px;
+  }
+
+  .almanac__poem {
+    margin-top: 10px;
+    padding-left: 12px;
+  }
+
+  .almanac__poem p {
+    font-size: 16.5px;
+    line-height: 1.95;
+    letter-spacing: 0.03em;
+  }
+
+  .almanac__action {
+    display: block;
+    padding: 8px 11px;
+  }
+
+  .almanac__action-label {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .almanac__dates {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 5px;
+  }
+
+  .almanac__date {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "day name weekday";
+    justify-content: stretch;
+    align-items: baseline;
+    column-gap: 12px;
+    padding: 9px 0;
+    border-left: 0;
+    border-top: 1px dashed rgba(248, 241, 228, 0.09);
+  }
+
+  .almanac__date:first-child {
+    padding-top: 2px;
+    border-top: 0;
+  }
+
+  .almanac__date:last-child {
+    padding-bottom: 0;
+  }
+
+  .almanac__date-day {
+    font-size: 24px;
+    min-width: 68px;
+  }
+
+  .almanac__date-name {
+    font-size: 13.5px;
+  }
+
+  .almanac__date-weekday {
+    justify-self: end;
+  }
+
+  .almanac__meta {
+    gap: 6px 12px;
+    font-size: 9.5px;
+  }
+
+  .almanac__meta-value {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 380px) {
+  .almanac__node {
+    width: 44px;
+    height: 44px;
+    font-size: 10.5px;
+  }
+
+  .almanac__meta {
+    font-size: 9px;
+  }
+}
+
+/* ---------- 12. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .almanac *,
+  .almanac *::before,
+  .almanac *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .almanac__orbit--a {
+    animation: none !important;
+    transform: rotate(-26deg);
+  }
+
+  .almanac__orbit--b {
+    animation: none !important;
+    transform: rotate(32deg);
+  }
+
+  .almanac__dial::before {
+    animation: none !important;
+    opacity: 0.85;
+    transform: none;
+  }
+
+  .almanac__node[aria-selected="true"]::after {
+    animation: none !important;
+    opacity: 0.5;
+    transform: none;
+  }
+}

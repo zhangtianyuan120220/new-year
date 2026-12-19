@@ -18,7 +18,16 @@ const fontsDir = path.join(root, 'assets', 'fonts');
 const cssOut = path.join(root, 'assets', 'css', 'fonts.css');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
-const SOURCE_FILES = ['index.html', 'assets/css/style.css', 'assets/js/app.js', 'assets/js/scene.js', 'assets/js/audio.js'];
+const listFiles = async (dir, ext) => (await fs.readdir(path.join(root, dir)))
+  .filter(name => name.endsWith(ext))
+  .sort()
+  .map(name => `${dir}/${name}`);
+const SOURCE_FILES = [
+  'index.html',
+  'scripts/cover.html',
+  ...(await listFiles('assets/css', '.css')),
+  ...(await listFiles('assets/js', '.js'))
+];
 const EXTRA_LATIN = '·—–‘’“”…©®™';
 const CHUNK_SIZE_CJK = 230;
 const CHUNK_SIZE_LATIN = 170;
@@ -115,8 +124,12 @@ async function main() {
 
   console.log(`Scanned ${SOURCE_FILES.length} files: ${allChars.size} unique characters, ${cjkChunks.length} CJK chunks, ${latinChunks.length} Latin chunks.`);
 
-  await fs.rm(fontsDir, { recursive: true, force: true });
   await fs.mkdir(fontsDir, { recursive: true });
+  // Keep the OFL license texts in assets/fonts/licenses/ — replace only the
+  // generated font files so chunks can shrink as well as grow.
+  for (const name of await fs.readdir(fontsDir)) {
+    if (name.endsWith('.woff2')) await fs.rm(path.join(fontsDir, name), { force: true });
+  }
   await fs.mkdir(path.dirname(cssOut), { recursive: true });
 
   const jobs = [];

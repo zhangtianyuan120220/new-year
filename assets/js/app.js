@@ -206,7 +206,8 @@
       if (count) count.textContent = '100';
       if (bar) bar.style.width = '100%';
       if (loader) loader.classList.add('is-done');
-      document.body.classList.add('is-ready');
+      if (window.LumenOverture) window.LumenOverture.open();
+      else document.body.classList.add('is-ready');
     }
 
     function step(now) {
@@ -371,7 +372,9 @@
     onScroll();
 
     var navLinks = $$('.primary-nav a[data-nav]');
-    var sections = ['prologue', 'blessings', 'letter', 'fortune', 'wishes', 'finale'];
+    var sections = navLinks.map(function (link) {
+      return (link.getAttribute('href') || '').replace('#', '');
+    }).filter(Boolean);
     function setActive(id) {
       navLinks.forEach(function (link) {
         link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
@@ -825,7 +828,7 @@
 
         drawSpaced(ctx, 'LUMEN 2027 · 光启新元', 540, 1236, '400 25px "Noto Serif SC", serif', 'rgba(248, 241, 228, 0.72)', 6);
         drawSpaced(ctx, 'HAPPY NEW YEAR 2027', 540, 1280, '500 28px "Cormorant Garamond", serif', 'rgba(236, 201, 141, 0.7)', 8);
-        drawSpaced(ctx, 'zhangtianyuan120220.github.io/new-year', 540, 1340, '400 19px "Manrope", Arial, sans-serif', 'rgba(248, 241, 228, 0.36)', 2);
+    drawSpaced(ctx, 'zhufu.openmc.qzz.io', 540, 1340, '400 19px "Manrope", Arial, sans-serif', 'rgba(248, 241, 228, 0.36)', 2);
 
         canvas.toBlob(function (blob) {
           if (blob) resolve(blob);
@@ -1272,7 +1275,7 @@
       '愿所有奔赴，都有回响；愿每一束微光，都长成星河。',
       '愿你在新的一年，所求皆如愿，所行化坦途。',
       '—— LUMEN 2027 · 光启新元',
-      'https://zhangtianyuan120220.github.io/new-year/'
+      'https://zhufu.openmc.qzz.io/'
     ].join('\n');
 
     function fallbackCopy(text) {

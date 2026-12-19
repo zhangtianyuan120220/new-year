@@ -1,0 +1,1527 @@
+/* ============================================================================
+   LUMEN 2027 · 07 焰火工坊 / FIREWORKS ATELIER
+   Scoped styles for the interactive fireworks theatre.
+   Load after assets/css/style.css (uses its custom properties & utilities).
+   All selectors are namespaced with `.atelier`, `.atelier-*` or `#atelier*`.
+   ============================================================================ */
+
+/* ---------- 1. Section shell & atmosphere ---------- */
+.atelier {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  padding-top: clamp(84px, 9.6vw, 132px);
+  padding-bottom: clamp(88px, 10vw, 140px);
+  background:
+    linear-gradient(180deg, rgba(4, 7, 15, 0.55) 0%, rgba(4, 7, 15, 0.72) 26%, rgba(4, 7, 15, 0.72) 78%, rgba(4, 7, 15, 0) 100%);
+}
+
+.atelier > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.atelier__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atelier__halo {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(36px);
+  opacity: 0.9;
+}
+
+.atelier__halo--gold {
+  top: 36%;
+  left: 50%;
+  width: min(980px, 82vw);
+  aspect-ratio: 1.65;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(236, 201, 141, 0.16) 0%, rgba(236, 201, 141, 0.06) 44%, rgba(236, 201, 141, 0) 72%);
+}
+
+.atelier__halo--jade {
+  top: 58%;
+  right: -6%;
+  width: min(460px, 46vw);
+  aspect-ratio: 1;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(140, 233, 214, 0.13) 0%, rgba(140, 233, 214, 0.04) 46%, rgba(140, 233, 214, 0) 72%);
+}
+
+.atelier__backdrop::before {
+  content: "";
+  position: absolute;
+  top: 4%;
+  left: -10%;
+  width: min(560px, 52vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(180, 173, 255, 0.1) 0%, rgba(180, 173, 255, 0.03) 46%, rgba(180, 173, 255, 0) 72%);
+  filter: blur(30px);
+}
+
+.atelier__watermark {
+  position: absolute;
+  top: clamp(6px, 2vw, 34px);
+  right: clamp(-18px, -0.4vw, 8px);
+  font-family: var(--serif);
+  font-size: clamp(200px, 34vw, 500px);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 201, 141, 0.085);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- 2. Heading block ---------- */
+.atelier .section-bar {
+  margin-bottom: clamp(32px, 4.4vw, 58px);
+}
+
+.atelier__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(28px, 4.2vw, 72px);
+  margin-bottom: clamp(26px, 3.2vw, 42px);
+}
+
+.atelier__heading {
+  min-width: 0;
+}
+
+.atelier__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.atelier__eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  flex: none;
+  background: linear-gradient(90deg, rgba(236, 201, 141, 0.75), rgba(236, 201, 141, 0.1));
+}
+
+.atelier__title {
+  font-size: clamp(32px, 4.4vw, 60px);
+  line-height: 1.24;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+
+.atelier__title .accent {
+  white-space: nowrap;
+}
+
+.atelier__title-line {
+  display: block;
+}
+
+.atelier__lede {
+  min-width: 0;
+  padding-bottom: 6px;
+}
+
+.atelier__intro {
+  margin-top: 0;
+  max-width: 30em;
+  font-size: 14px;
+  line-height: 1.95;
+  letter-spacing: 0.025em;
+  color: rgba(248, 241, 228, 0.6);
+  text-wrap: pretty;
+}
+
+.atelier__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atelier__chips li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 26px;
+}
+
+.atelier__chips li + li {
+  padding-left: 26px;
+  border-left: 1px solid rgba(236, 201, 141, 0.16);
+}
+
+.atelier__chips li:last-child {
+  padding-right: 0;
+}
+
+.atelier__chips b {
+  font-family: var(--display);
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  font-variant-numeric: lining-nums;
+}
+
+.atelier__chips span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.atelier__chips em {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  color: rgba(248, 241, 228, 0.76);
+}
+
+.atelier__chips small {
+  font-family: var(--ui);
+  font-size: 6.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  color: rgba(236, 201, 141, 0.56);
+}
+
+/* ---------- 3. The night theatre ---------- */
+.atelier__theatre {
+  position: relative;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.atelier__frame {
+  position: relative;
+  z-index: 0;
+  padding: 1px;
+  border-radius: 17px;
+  background: linear-gradient(128deg, rgba(236, 201, 141, 0.62) 0%, rgba(236, 201, 141, 0.14) 17%, rgba(248, 241, 228, 0.07) 48%, rgba(236, 201, 141, 0.16) 80%, rgba(236, 201, 141, 0.52) 100%);
+  box-shadow:
+    0 48px 120px -34px rgba(0, 0, 0, 0.9),
+    0 0 100px -36px rgba(236, 201, 141, 0.32);
+}
+
+.atelier__frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, 0.85) 30%, rgba(255, 244, 214, 0.9) 70%, rgba(255, 244, 214, 0));
+}
+
+.atelier__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1160 / 600;
+  border-radius: 16px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #03060e;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.55);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.atelier__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.atelier__fallback-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.atelier__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.atelier__canvas:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -8px;
+  border-radius: 12px;
+}
+
+.atelier__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 100% at 50% 42%, rgba(2, 5, 12, 0) 46%, rgba(2, 5, 12, 0.42) 100%),
+    linear-gradient(180deg, rgba(2, 5, 12, 0.36) 0%, rgba(2, 5, 12, 0) 15%, rgba(2, 5, 12, 0) 76%, rgba(2, 5, 12, 0.54) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 214, 0.04);
+}
+
+.atelier__plaque,
+.atelier__meta {
+  position: absolute;
+  top: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: rgba(248, 241, 228, 0.5);
+  pointer-events: none;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+.atelier__plaque {
+  left: 34px;
+}
+
+.atelier__plaque i {
+  font-style: normal;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  padding-right: 10px;
+  border-right: 1px solid rgba(236, 201, 141, 0.3);
+}
+
+.atelier__meta {
+  right: 34px;
+}
+
+.atelier__meta i {
+  font-style: normal;
+  color: rgba(236, 201, 141, 0.62);
+}
+
+.atelier__live {
+  position: absolute;
+  left: 30px;
+  bottom: 24px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid rgba(236, 201, 141, 0.18);
+  border-radius: 999px;
+  background: rgba(4, 8, 18, 0.52);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: rgba(248, 241, 228, 0.8);
+  pointer-events: none;
+}
+
+.atelier__live-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(236, 201, 141, 0.9);
+  animation: atelierBreathe 3.6s ease-in-out infinite;
+}
+
+.atelier.is-showing .atelier__live-dot {
+  background: var(--gold-light);
+  animation-duration: 0.9s;
+}
+
+.atelier.is-showing .atelier__live {
+  border-color: rgba(236, 201, 141, 0.42);
+  color: var(--gold-light);
+}
+
+.atelier__prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid rgba(236, 201, 141, 0.26);
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: rgba(248, 241, 228, 0.88);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: atelierPromptGlow 3.8s ease-in-out infinite;
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), visibility 0.7s;
+}
+
+.atelier__prompt-star {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  animation: atelierStarTurn 7s linear infinite;
+}
+
+.atelier.is-awake .atelier__prompt {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 10px);
+}
+
+.atelier__corner {
+  position: absolute;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  border: 0 solid rgba(236, 201, 141, 0.42);
+  pointer-events: none;
+}
+
+.atelier__corner--tl { top: 14px; left: 14px; border-top-width: 1px; border-left-width: 1px; }
+.atelier__corner--tr { top: 14px; right: 14px; border-top-width: 1px; border-right-width: 1px; }
+.atelier__corner--bl { bottom: 14px; left: 14px; border-bottom-width: 1px; border-left-width: 1px; }
+.atelier__corner--br { bottom: 14px; right: 14px; border-bottom-width: 1px; border-right-width: 1px; }
+
+.atelier__fallback-note {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  z-index: 4;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin: 0;
+  padding: 14px 24px;
+  border: 1px solid rgba(236, 201, 141, 0.22);
+  border-radius: 6px;
+  background: rgba(4, 8, 18, 0.68);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: rgba(248, 241, 228, 0.86);
+  transform: translateX(-50%);
+}
+
+html.no-js .atelier__fallback-note,
+.atelier--fallback .atelier__fallback-note {
+  display: block;
+}
+
+html.no-js .atelier__prompt,
+html.no-js .atelier__live,
+.atelier--fallback .atelier__prompt,
+.atelier--fallback .atelier__live {
+  display: none;
+}
+
+html.no-js .atelier .js-only,
+.atelier--fallback .js-only {
+  display: none !important;
+}
+
+.atelier__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 0 6px;
+  font-family: var(--ui);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: rgba(248, 241, 228, 0.36);
+}
+
+.atelier__caption i {
+  font-style: normal;
+  margin-inline: 4px;
+  color: rgba(236, 201, 141, 0.72);
+}
+
+/* ---------- 4. Console shell ---------- */
+.atelier__console {
+  position: relative;
+  max-width: 1160px;
+  margin: 22px auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(236, 201, 141, 0.14);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(13, 19, 38, 0.84) 0%, rgba(6, 10, 21, 0.92) 100%);
+  box-shadow:
+    0 40px 90px -30px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(248, 241, 228, 0.05);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.atelier__console::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 9%;
+  right: 9%;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 240, 208, 0), rgba(255, 240, 208, 0.72) 32%, rgba(236, 201, 141, 0.5) 68%, rgba(255, 240, 208, 0));
+}
+
+.atelier__deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  padding: 20px 24px 18px;
+}
+
+.atelier__group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.atelier__group--palettes {
+  position: relative;
+  margin-left: auto;
+  padding-left: 26px;
+}
+
+.atelier__group--palettes::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(236, 201, 141, 0), rgba(236, 201, 141, 0.22) 50%, rgba(236, 201, 141, 0));
+}
+
+.atelier__label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  flex: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  color: rgba(248, 241, 228, 0.74);
+  white-space: nowrap;
+}
+
+.atelier__label > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.atelier__label i {
+  font-family: var(--display);
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.atelier__label small {
+  font-family: var(--ui);
+  font-size: 6.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  color: rgba(236, 201, 141, 0.5);
+}
+
+.atelier__label--inline {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* ---------- 5. Shell picker ---------- */
+.atelier__shells {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.atelier-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 76px;
+  min-height: 80px;
+  padding: 9px 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(248, 241, 228, 0.6);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.atelier-shell:hover {
+  color: rgba(248, 241, 228, 0.94);
+  background: rgba(248, 241, 228, 0.045);
+}
+
+.atelier-shell:active {
+  transform: translateY(1px);
+}
+
+.atelier-shell[aria-pressed="true"] {
+  color: var(--gold-light);
+  border-color: rgba(236, 201, 141, 0.36);
+  background: radial-gradient(120% 100% at 50% 0%, rgba(236, 201, 141, 0.18) 0%, rgba(236, 201, 141, 0.035) 72%);
+  box-shadow: inset 0 0 26px rgba(236, 201, 141, 0.06), 0 8px 22px -12px rgba(0, 0, 0, 0.7);
+}
+
+.atelier-shell[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 14px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(236, 201, 141, 0), var(--gold-light), rgba(236, 201, 141, 0));
+}
+
+.atelier-shell__glyph {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  transition: transform 0.4s var(--ease-out), filter 0.3s var(--ease);
+}
+
+.atelier-shell__glyph svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+}
+
+.atelier-shell[aria-pressed="true"] .atelier-shell__glyph {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 9px rgba(236, 201, 141, 0.55));
+}
+
+.atelier-shell__name {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
+}
+
+.atelier-shell__en {
+  font-family: var(--ui);
+  font-size: 6.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  color: rgba(248, 241, 228, 0.32);
+  transition: color 0.3s var(--ease);
+}
+
+.atelier-shell[aria-pressed="true"] .atelier-shell__en {
+  color: rgba(236, 201, 141, 0.68);
+}
+
+.atelier-shell:disabled,
+.atelier-palette:disabled,
+.atelier-textchip:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.atelier-shell:disabled[aria-pressed="true"],
+.atelier-palette:disabled[aria-pressed="true"],
+.atelier-textchip:disabled[aria-pressed="true"] {
+  opacity: 0.68;
+}
+
+/* ---------- 6. Palette picker ---------- */
+.atelier__palettes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atelier-palette {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 13px 8px 11px;
+  border: 1px solid rgba(248, 241, 228, 0.1);
+  border-radius: 999px;
+  background: rgba(248, 241, 228, 0.02);
+  color: rgba(248, 241, 228, 0.68);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.atelier-palette:hover {
+  color: var(--ivory);
+  border-color: rgba(236, 201, 141, 0.3);
+  background: rgba(236, 201, 141, 0.05);
+}
+
+.atelier-palette:active {
+  transform: translateY(1px);
+}
+
+.atelier-palette[aria-pressed="true"] {
+  color: var(--gold-light);
+  border-color: rgba(236, 201, 141, 0.5);
+  background: linear-gradient(180deg, rgba(236, 201, 141, 0.13) 0%, rgba(236, 201, 141, 0.04) 100%);
+  box-shadow: 0 0 22px -8px rgba(236, 201, 141, 0.35), inset 0 1px 0 rgba(255, 244, 214, 0.12);
+}
+
+.atelier-palette__dots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.atelier-palette__dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.22) 26%, var(--c) 62%, rgba(0, 0, 0, 0.35) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.atelier-palette__dots i + i {
+  margin-left: -5px;
+}
+
+.atelier-palette[aria-pressed="true"] .atelier-palette__dots i {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 8px -2px var(--c);
+}
+
+.atelier-palette__name {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- 7. Verse picker (text shell) ---------- */
+.atelier__textrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 24px;
+  padding: 13px 0 14px;
+  border-top: 1px dashed rgba(236, 201, 141, 0.16);
+  animation: atelierRowIn 0.45s var(--ease-out) both;
+}
+
+.atelier__textrow[hidden] {
+  display: none;
+}
+
+.atelier__textchips {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.atelier-textchip {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(248, 241, 228, 0.12);
+  border-radius: 999px;
+  background: rgba(248, 241, 228, 0.02);
+  color: rgba(248, 241, 228, 0.68);
+  font-family: var(--serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.atelier-textchip:hover {
+  color: var(--ivory);
+  border-color: rgba(236, 201, 141, 0.34);
+}
+
+.atelier-textchip[aria-pressed="true"] {
+  color: #1c1308;
+  border-color: transparent;
+  background: linear-gradient(105deg, #fbe7bd 0%, #e3b271 55%, #c19152 100%);
+  box-shadow: 0 6px 20px -8px rgba(236, 201, 141, 0.45);
+}
+
+.atelier__texthint {
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: rgba(248, 241, 228, 0.4);
+}
+
+/* ---------- 8. Usage + actions ---------- */
+.atelier__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 14px 24px 18px;
+  border-top: 1px solid rgba(248, 241, 228, 0.07);
+  background: linear-gradient(180deg, rgba(4, 7, 15, 0.16) 0%, rgba(4, 7, 15, 0.38) 100%);
+}
+
+.atelier__usage {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.95;
+  letter-spacing: 0.045em;
+  color: rgba(248, 241, 228, 0.56);
+}
+
+.atelier__usage-star {
+  margin-right: 4px;
+  color: var(--gold);
+}
+
+.atelier__usage kbd {
+  display: inline-block;
+  min-width: 17px;
+  margin: 0 2px;
+  padding: 1px 5px;
+  border: 1px solid rgba(236, 201, 141, 0.22);
+  border-bottom-color: rgba(236, 201, 141, 0.36);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.035);
+  font-family: var(--ui);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: rgba(236, 201, 141, 0.88);
+  vertical-align: 1px;
+}
+
+.atelier__reduced-note {
+  color: rgba(236, 201, 141, 0.74);
+}
+
+.atelier__buttons {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex: none;
+}
+
+.atelier-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 24px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    box-shadow 0.35s var(--ease),
+    transform 0.3s var(--ease),
+    filter 0.3s var(--ease);
+}
+
+.atelier-btn:active {
+  transform: translateY(1px);
+}
+
+.atelier-btn__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  text-align: left;
+}
+
+.atelier-btn__cn {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+.atelier-btn__sub {
+  font-family: var(--ui);
+  font-size: 6.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  opacity: 0.62;
+}
+
+.atelier-btn--ghost {
+  color: var(--gold-light);
+  border-color: rgba(236, 201, 141, 0.3);
+  background: rgba(236, 201, 141, 0.035);
+}
+
+.atelier-btn--ghost:hover {
+  border-color: rgba(236, 201, 141, 0.64);
+  background: rgba(236, 201, 141, 0.09);
+  box-shadow: 0 0 28px -12px rgba(236, 201, 141, 0.55);
+}
+
+.atelier-btn--ghost .atelier-btn__icon {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.atelier-btn--ghost:hover .atelier-btn__icon {
+  transform: rotate(90deg);
+}
+
+.atelier-btn--gold {
+  color: #20160a;
+  border-color: rgba(255, 240, 208, 0.5);
+  background: linear-gradient(108deg, #fbe7bd 0%, #eac483 42%, #c99654 100%);
+  box-shadow: 0 14px 34px -14px rgba(236, 201, 141, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.atelier-btn--gold:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 18px 40px -12px rgba(236, 201, 141, 0.66), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.atelier-btn--gold.is-running {
+  color: var(--gold-light);
+  border-color: rgba(236, 201, 141, 0.58);
+  background: rgba(236, 201, 141, 0.08);
+  box-shadow: inset 0 0 26px rgba(236, 201, 141, 0.08), 0 10px 30px -16px rgba(236, 201, 141, 0.35);
+  filter: none;
+}
+
+.atelier-btn--gold.is-running .atelier-btn__sub {
+  opacity: 0.76;
+}
+
+.atelier-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+  filter: saturate(0.55);
+  transform: none;
+}
+
+.atelier-eq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  width: 20px;
+  height: 16px;
+  flex: none;
+}
+
+.atelier-eq i {
+  display: block;
+  width: 2.5px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.86;
+}
+
+.atelier-eq i:nth-child(1) { height: 6px; }
+.atelier-eq i:nth-child(2) { height: 12px; }
+.atelier-eq i:nth-child(3) { height: 16px; }
+.atelier-eq i:nth-child(4) { height: 9px; }
+
+.atelier-btn--gold.is-running .atelier-eq i {
+  animation: atelierEq 0.82s ease-in-out infinite;
+}
+
+.atelier-btn--gold.is-running .atelier-eq i:nth-child(2) { animation-delay: 0.14s; }
+.atelier-btn--gold.is-running .atelier-eq i:nth-child(3) { animation-delay: 0.28s; }
+.atelier-btn--gold.is-running .atelier-eq i:nth-child(4) { animation-delay: 0.42s; }
+.atelier-btn--gold.is-running .atelier-eq i:nth-child(1) { animation-delay: 0.56s; }
+
+.atelier__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(236, 201, 141, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease);
+}
+
+.atelier__progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, rgba(185, 139, 80, 0.7) 0%, #fbe7bd 55%, #fff6e0 100%);
+  box-shadow: 0 0 14px rgba(236, 201, 141, 0.7);
+}
+
+.atelier.is-showing .atelier__progress {
+  opacity: 1;
+}
+
+.atelier__sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---------- 9. Motion ---------- */
+@keyframes atelierBreathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes atelierPromptGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(236, 201, 141, 0); }
+  50% { box-shadow: 0 0 28px -8px rgba(236, 201, 141, 0.38); }
+}
+
+@keyframes atelierStarTurn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes atelierEq {
+  0%, 100% { transform: scaleY(0.36); }
+  50% { transform: scaleY(1.12); }
+}
+
+@keyframes atelierRowIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 1040px) {
+  .atelier__deck {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 20px 16px;
+  }
+
+  .atelier__group {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .atelier__group--palettes {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .atelier__group--palettes::before {
+    display: none;
+  }
+
+  .atelier__shells {
+    flex: 1;
+  }
+
+  .atelier-shell {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .atelier__palettes {
+    flex: 1;
+  }
+
+  .atelier-palette {
+    flex: 1 1 0;
+  }
+
+  .atelier__textrow {
+    margin: 0 20px;
+  }
+
+  .atelier__actions {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .atelier__head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .atelier__lede {
+    padding-bottom: 0;
+  }
+
+  .atelier__intro {
+    max-width: 40em;
+  }
+
+  .atelier__chips {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .atelier {
+    padding-top: 70px;
+    padding-bottom: 76px;
+  }
+
+  .atelier .section-bar {
+    margin-bottom: 28px;
+  }
+
+  .atelier__watermark {
+    top: 8px;
+    right: -10px;
+    font-size: 42vw;
+    -webkit-text-stroke-color: rgba(236, 201, 141, 0.065);
+  }
+
+  .atelier__eyebrow {
+    margin-bottom: 12px;
+    font-size: 8px;
+    letter-spacing: 0.24em;
+  }
+
+  .atelier__eyebrow::before {
+    width: 20px;
+  }
+
+  .atelier__title {
+    font-size: clamp(30px, 8.4vw, 42px);
+    line-height: 1.26;
+    letter-spacing: 0.03em;
+  }
+
+  .atelier__head {
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .atelier__intro {
+    font-size: 13.5px;
+    line-height: 1.9;
+  }
+
+  .atelier__chips {
+    gap: 8px 0;
+    margin-top: 16px;
+  }
+
+  .atelier__chips li {
+    gap: 8px;
+    padding-right: 14px;
+  }
+
+  .atelier__chips li + li {
+    padding-left: 14px;
+  }
+
+  .atelier__chips b {
+    font-size: 24px;
+  }
+
+  .atelier__chips em {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .atelier__chips small {
+    display: none;
+  }
+
+  .atelier__frame {
+    border-radius: 14px;
+  }
+
+  .atelier__stage {
+    aspect-ratio: 4 / 5;
+    border-radius: 13px;
+  }
+
+  .atelier__plaque,
+  .atelier__meta {
+    display: none;
+  }
+
+  .atelier__live {
+    top: 14px;
+    left: 14px;
+    bottom: auto;
+    gap: 7px;
+    padding: 6px 11px 6px 9px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .atelier__prompt {
+    bottom: 16px;
+    max-width: calc(100% - 24px);
+    gap: 6px;
+    padding: 8px 13px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .atelier__corner {
+    width: 11px;
+    height: 11px;
+  }
+
+  .atelier__corner--tl { top: 10px; left: 10px; }
+  .atelier__corner--tr { top: 10px; right: 10px; }
+  .atelier__corner--bl { bottom: 10px; left: 10px; }
+  .atelier__corner--br { bottom: 10px; right: 10px; }
+
+  .atelier__caption {
+    justify-content: center;
+    margin-top: 10px;
+    padding: 0 2px;
+    font-size: 7px;
+    letter-spacing: 0.2em;
+  }
+
+  .atelier__caption span:first-child {
+    display: none;
+  }
+
+  .atelier__fallback-note {
+    bottom: 24px;
+    padding: 12px 18px;
+    font-size: 11.5px;
+  }
+
+  .atelier__console {
+    margin-top: 14px;
+    border-radius: 12px;
+  }
+
+  .atelier__deck {
+    gap: 13px;
+    padding: 14px 12px 13px;
+  }
+
+  .atelier__group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .atelier__label {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .atelier__label i {
+    font-size: 14px;
+  }
+
+  .atelier__label small {
+    font-size: 6px;
+  }
+
+  .atelier__label--inline {
+    width: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .atelier__shells {
+    gap: 4px;
+  }
+
+  .atelier-shell {
+    min-height: 70px;
+    padding: 7px 2px 11px;
+  }
+
+  .atelier-shell__glyph {
+    width: 27px;
+    height: 27px;
+  }
+
+  .atelier-shell__glyph svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .atelier-shell__name {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .atelier-shell__en {
+    font-size: 5.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .atelier__palettes {
+    gap: 4px;
+  }
+
+  .atelier-palette {
+    min-height: 44px;
+    gap: 5px;
+    padding: 7px 4px;
+  }
+
+  .atelier-palette__dots i {
+    width: 11px;
+    height: 11px;
+  }
+
+  .atelier-palette__dots i + i {
+    margin-left: -4px;
+  }
+
+  .atelier-palette__name {
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .atelier__textrow {
+    margin: 0 12px;
+    gap: 8px 10px;
+    padding: 11px 0 12px;
+  }
+
+  .atelier__textchips {
+    gap: 5px;
+  }
+
+  .atelier-textchip {
+    min-height: 42px;
+    padding: 0 15px;
+    font-size: 13px;
+  }
+
+  .atelier__texthint {
+    flex-basis: 100%;
+    margin-left: 0;
+    font-size: 10px;
+  }
+
+  .atelier__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 12px 16px;
+  }
+
+  .atelier__usage {
+    font-size: 10.5px;
+    line-height: 1.95;
+    letter-spacing: 0.02em;
+  }
+
+  .atelier__usage kbd {
+    min-width: 15px;
+    margin: 0 1px;
+    padding: 1px 4px;
+    font-size: 8px;
+  }
+
+  .atelier__buttons {
+    display: grid;
+    grid-template-columns: 0.86fr 1.14fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .atelier-btn {
+    gap: 8px;
+    min-height: 56px;
+    padding: 0 8px;
+  }
+
+  .atelier-btn--ghost .atelier-btn__icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .atelier-btn__cn {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .atelier-btn__sub {
+    font-size: 5.8px;
+    letter-spacing: 0.18em;
+  }
+
+  .atelier-eq {
+    width: 16px;
+    gap: 2px;
+  }
+
+  .atelier-eq i {
+    width: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .atelier__chips small {
+    display: none;
+  }
+
+  .atelier-shell__en {
+    letter-spacing: 0.08em;
+  }
+
+  .atelier-btn__sub {
+    display: none;
+  }
+}
+
+/* ---------- 11. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .atelier__prompt,
+  .atelier__prompt-star,
+  .atelier__live-dot,
+  .atelier-eq i {
+    animation: none !important;
+  }
+
+  .atelier__prompt,
+  .atelier-shell,
+  .atelier-shell__glyph,
+  .atelier-palette,
+  .atelier-textchip,
+  .atelier-btn,
+  .atelier-btn__icon,
+  .atelier__progress {
+    transition-duration: 0.01ms !important;
+  }
+
+  .atelier__textrow {
+    animation: none;
+  }
+}

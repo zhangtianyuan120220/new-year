@@ -1,0 +1,1379 @@
+/* ==========================================================================
+   LUMEN 2027 · 08 星琴 CELESTIAL CHIMES
+   Scoped styles for section#chimes. Load AFTER assets/css/style.css.
+   ========================================================================== */
+
+/* ---------- 1. Section shell ---------- */
+.chimes {
+  position: relative;
+  isolation: isolate;
+}
+
+.chimes::before {
+  content: "";
+  position: absolute;
+  inset: -4% 0 -6%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 42% at 50% 46%, rgba(236, 201, 141, 0.055), transparent 72%),
+    radial-gradient(36% 34% at 10% 18%, rgba(180, 173, 255, 0.045), transparent 74%),
+    radial-gradient(34% 32% at 92% 14%, rgba(140, 233, 214, 0.035), transparent 76%);
+}
+
+.chimes__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(28px, 4vw, 72px);
+}
+
+.chimes__headline {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.chimes__title {
+  margin-top: 14px;
+}
+
+.chimes__intro {
+  margin-top: 18px;
+  max-width: 39em;
+  font-size: 14.5px;
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  color: rgba(248, 241, 228, 0.7);
+}
+
+/* ---------- 2. Scale module ---------- */
+.chimes__scale {
+  flex: 0 0 330px;
+  width: 330px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(236, 201, 141, 0.26);
+}
+
+.chimes__scale-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chimes__scale-kicker {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--ui);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: rgba(248, 241, 228, 0.64);
+  white-space: nowrap;
+}
+
+.chimes__scale-kicker span {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+.chimes__scale-kicker em {
+  font-style: normal;
+}
+
+.chimes__scale-name {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+
+.chimes__scale-notes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(248, 241, 228, 0.08);
+}
+
+.chimes__scale-notes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 30px;
+}
+
+.chimes__scale-note {
+  font-family: var(--display);
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--gold-light);
+}
+
+.chimes__scale-notes small {
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  color: rgba(248, 241, 228, 0.64);
+}
+
+.chimes__scale-caption {
+  margin-top: 12px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  color: rgba(248, 241, 228, 0.64);
+}
+
+/* ---------- 3. Stage / star harp ---------- */
+.chimes__stage {
+  position: relative;
+  height: clamp(460px, 38vw, 548px);
+  margin-top: clamp(28px, 3.2vw, 44px);
+  border: 1px solid rgba(236, 201, 141, 0.16);
+  border-radius: 6px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(58% 72% at 50% 44%, rgba(34, 48, 88, 0.62) 0%, rgba(15, 22, 44, 0.34) 46%, transparent 74%),
+    radial-gradient(46% 42% at 50% 102%, rgba(236, 201, 141, 0.085), transparent 72%),
+    radial-gradient(34% 46% at 6% 20%, rgba(180, 173, 255, 0.055), transparent 76%),
+    linear-gradient(180deg, #070b18 0%, #0a1022 44%, #060a15 100%);
+  box-shadow:
+    0 40px 90px -52px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 244, 215, 0.05);
+}
+
+.chimes__stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(251, 231, 189, 0.55), transparent);
+}
+
+.chimes__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.chimes__stage-frame {
+  position: absolute;
+  inset: 12px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.chimes__stage-frame i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid rgba(236, 201, 141, 0.42);
+}
+
+.chimes__stage-frame i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.chimes__stage-frame i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.chimes__stage-frame i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.chimes__stage-frame i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.chimes__stage-top {
+  position: absolute;
+  top: 22px;
+  left: 32px;
+  right: 32px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+  font-family: var(--ui);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(248, 241, 228, 0.62);
+  white-space: nowrap;
+}
+
+.chimes__stage-tag i {
+  font-style: normal;
+  margin: 0 4px;
+  color: rgba(236, 201, 141, 0.82);
+}
+
+/* ---------- 4. Seven keys ---------- */
+.chimes__harp {
+  position: absolute;
+  left: clamp(20px, 4.5%, 58px);
+  right: clamp(20px, 4.5%, 58px);
+  bottom: 48px;
+  z-index: 2;
+}
+
+.chimes__keys {
+  display: flex;
+  align-items: flex-end;
+}
+
+.chime-key {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 4px;
+  border-radius: 48px 48px 10px 10px;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateY(calc(var(--arc-y, 0px) * var(--arc-scale, 1)));
+  transition: background 0.4s ease;
+}
+
+.chime-key::before {
+  content: "";
+  position: absolute;
+  inset: 18px 10px 0;
+  z-index: 0;
+  border-radius: 60px 60px 12px 12px;
+  background: linear-gradient(180deg, rgba(236, 201, 141, 0) 0%, rgba(236, 201, 141, 0.07) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+}
+
+.chime-key > * {
+  position: relative;
+  z-index: 1;
+}
+
+.chime-key:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -2px;
+  background: rgba(236, 201, 141, 0.07);
+}
+
+.chime-key[data-note="0"] { --note-color: #edc78a; }
+.chime-key[data-note="1"] { --note-color: #f2cf98; }
+.chime-key[data-note="2"] { --note-color: #f6d9a8; }
+.chime-key[data-note="3"] { --note-color: #fbf0d9; }
+.chime-key[data-note="4"] { --note-color: #f2d6a3; }
+.chime-key[data-note="5"] { --note-color: #f7dfb6; }
+.chime-key[data-note="6"] { --note-color: #fbeacb; }
+
+.chime-key__node {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--note-color, var(--gold));
+  transition: color 0.35s ease;
+}
+
+.chime-key__node svg {
+  position: relative;
+  z-index: 1;
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+  filter: drop-shadow(0 0 9px rgba(236, 201, 141, 0.32));
+  transition: transform 0.55s var(--ease), filter 0.4s ease;
+}
+
+.chime-key__node::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 201, 141, 0.26);
+  transition: transform 0.5s var(--ease), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.chime-key__node::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--note-color, var(--gold));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chime-key__name {
+  margin-top: 7px;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  white-space: nowrap;
+  color: var(--ivory);
+  transition: color 0.35s ease, text-shadow 0.45s ease;
+}
+
+.chime-key__sub {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.chime-key__note {
+  font-family: var(--display);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--note-color, var(--gold));
+}
+
+.chime-key__ord {
+  font-family: var(--sans);
+  font-size: 9.5px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  color: rgba(248, 241, 228, 0.64);
+}
+
+.chime-key__en {
+  margin-top: 6px;
+  font-family: var(--ui);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(248, 241, 228, 0.58);
+  transition: color 0.35s ease;
+}
+
+.chime-key.is-sounding .chime-key__node {
+  color: #fff2d8;
+}
+
+.chime-key.is-sounding .chime-key__node svg {
+  transform: scale(1.24) rotate(10deg);
+  filter: drop-shadow(0 0 14px rgba(251, 231, 189, 0.9)) drop-shadow(0 0 30px rgba(236, 201, 141, 0.45));
+}
+
+.chime-key.is-sounding .chime-key__node::before {
+  transform: scale(1.24);
+  border-color: rgba(251, 231, 189, 0.72);
+  box-shadow: 0 0 22px rgba(236, 201, 141, 0.28);
+}
+
+.chime-key.is-sounding .chime-key__node::after {
+  animation: chime-halo 0.95s var(--ease-out) both;
+}
+
+.chime-key.is-sounding .chime-key__name {
+  color: var(--gold-light);
+  text-shadow: 0 0 20px rgba(236, 201, 141, 0.45);
+}
+
+.chime-key.is-sounding .chime-key__en {
+  color: rgba(236, 201, 141, 0.85);
+}
+
+@keyframes chime-halo {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+.chimes__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 17px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  line-height: 1.6;
+  color: rgba(248, 241, 228, 0.64);
+  white-space: nowrap;
+}
+
+.chimes__hint span {
+  font-size: 8px;
+  color: var(--gold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chime-key:hover::before {
+    opacity: 1;
+  }
+
+  .chime-key:hover .chime-key__node svg {
+    transform: scale(1.16) rotate(8deg);
+    filter: drop-shadow(0 0 13px rgba(251, 231, 189, 0.72));
+  }
+
+  .chime-key:hover .chime-key__node::before {
+    transform: scale(1.1);
+    border-color: rgba(236, 201, 141, 0.66);
+  }
+
+  .chime-key:hover .chime-key__name {
+    color: var(--gold-light);
+  }
+
+  .chime-key:hover .chime-key__en {
+    color: rgba(236, 201, 141, 0.8);
+  }
+}
+
+.chime-key:active .chime-key__node svg {
+  transform: scale(0.94);
+}
+
+/* ---------- 5. Console ---------- */
+.chimes__console {
+  position: relative;
+  margin-top: clamp(26px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "tracks player play"
+    "foot foot foot";
+  align-items: center;
+  column-gap: clamp(24px, 3vw, 44px);
+  row-gap: 18px;
+}
+
+.chimes__tracks {
+  grid-area: tracks;
+  min-width: 0;
+}
+
+.chimes__tracks-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chimes__label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(248, 241, 228, 0.64);
+}
+
+.chimes__label span {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+.chimes__label em {
+  font-style: normal;
+}
+
+.chimes__tracks-hint {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  color: rgba(248, 241, 228, 0.62);
+  white-space: nowrap;
+}
+
+.chimes__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chime-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 1px solid rgba(248, 241, 228, 0.13);
+  border-radius: 3px;
+  background: rgba(10, 15, 29, 0.42);
+  text-align: left;
+  color: rgba(248, 241, 228, 0.82);
+  transition: border-color 0.35s ease, background 0.35s ease, color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.chime-track__index {
+  flex: none;
+  min-width: 19px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1;
+  color: rgba(236, 201, 141, 0.72);
+  transition: color 0.35s ease;
+}
+
+.chime-track__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chime-track__title {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.chime-track__meta {
+  font-family: var(--sans);
+  font-size: 8.5px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: rgba(248, 241, 228, 0.62);
+  transition: color 0.35s ease;
+}
+
+.chime-track.is-active {
+  border-color: rgba(236, 201, 141, 0.56);
+  background: linear-gradient(180deg, rgba(236, 201, 141, 0.11), rgba(236, 201, 141, 0.03));
+  color: var(--ivory);
+  box-shadow: inset 0 0 26px rgba(236, 201, 141, 0.045);
+}
+
+.chime-track.is-active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  box-shadow: 0 0 10px rgba(236, 201, 141, 0.65);
+}
+
+.chime-track.is-active .chime-track__index {
+  color: var(--gold-light);
+}
+
+.chime-track.is-active .chime-track__meta {
+  color: rgba(248, 241, 228, 0.74);
+}
+
+.chime-track:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chime-track:hover {
+    border-color: rgba(236, 201, 141, 0.38);
+    background: rgba(236, 201, 141, 0.055);
+    color: var(--ivory);
+  }
+
+  .chime-track:hover .chime-track__meta {
+    color: rgba(248, 241, 228, 0.76);
+  }
+}
+
+/* ---------- 6. Now playing panel ---------- */
+.chimes__player {
+  grid-area: player;
+  min-width: 0;
+  align-self: center;
+}
+
+.chimes__player:focus-visible {
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.chimes__now-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--ui);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(236, 201, 141, 0.84);
+}
+
+.chimes__now-meta i {
+  font-style: normal;
+  color: rgba(236, 201, 141, 0.6);
+}
+
+.chimes__now-meta span:last-child {
+  letter-spacing: 0.14em;
+  color: rgba(248, 241, 228, 0.64);
+}
+
+.chimes__now-title {
+  margin-top: 5px;
+  font-family: var(--serif);
+  font-size: clamp(23px, 2vw, 28px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  color: var(--ivory);
+}
+
+.chimes__now-desc {
+  margin-top: 5px;
+  max-width: 34em;
+  font-size: 12.5px;
+  line-height: 1.8;
+  letter-spacing: 0.015em;
+  color: rgba(248, 241, 228, 0.68);
+  min-height: 3.6em;
+}
+
+.chimes__progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 11px;
+}
+
+.chimes__progress {
+  position: relative;
+  flex: 1 1 auto;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.chimes__progress-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: linear-gradient(90deg, rgba(236, 201, 141, 0.3), rgba(248, 241, 228, 0.14));
+}
+
+.chimes__progress-rail::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+  background-image: repeating-linear-gradient(90deg, rgba(248, 241, 228, 0.22) 0 1px, transparent 1px 10%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 40%, #000 40%, #000 60%, transparent 60%);
+  mask-image: linear-gradient(180deg, transparent 40%, #000 40%, #000 60%, transparent 60%);
+  opacity: 0.7;
+}
+
+.chimes__progress-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  margin-top: -0.5px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(236, 201, 141, 0.38), var(--gold-light));
+  box-shadow: 0 0 10px rgba(236, 201, 141, 0.55);
+  will-change: transform;
+}
+
+.chimes__progress-head {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  transform: rotate(45deg);
+  background: var(--gold-light);
+  box-shadow: 0 0 12px 2px rgba(236, 201, 141, 0.6);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.chimes.is-playing .chimes__progress-head,
+.chimes.is-complete .chimes__progress-head {
+  opacity: 0.85;
+}
+
+.chimes__time {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 82px;
+  justify-content: flex-end;
+  font-family: var(--ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: rgba(248, 241, 228, 0.62);
+}
+
+.chimes__time-sep {
+  opacity: 0.55;
+}
+
+#chimeTimeNow {
+  color: var(--gold-light);
+  min-width: 30px;
+  text-align: right;
+}
+
+/* ---------- 7. Play / stop ---------- */
+.chimes__play {
+  grid-area: play;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 22px 9px 10px;
+  min-height: 62px;
+  border: 1px solid rgba(236, 201, 141, 0.46);
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(120deg, rgba(236, 201, 141, 0.16) 0%, rgba(236, 201, 141, 0.055) 55%, rgba(236, 201, 141, 0.1) 100%);
+  color: var(--ivory);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.4s ease, transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.chimes__play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, rgba(251, 231, 189, 0.22), transparent 45%, rgba(251, 231, 189, 0.12));
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+}
+
+.chimes__play:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.chimes__play-disc {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #f8e5bd 0%, #e5bd7e 55%, #b98b50 100%);
+  color: #1a1309;
+  box-shadow: 0 0 0 1px rgba(255, 246, 226, 0.22), 0 0 22px -4px rgba(236, 201, 141, 0.5);
+  transition: box-shadow 0.35s ease;
+}
+
+.chimes__play-icon {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  transition: opacity 0.3s ease, transform 0.4s var(--ease);
+}
+
+.chimes__play-icon--play {
+  transform: translateX(1px);
+}
+
+.chimes__play-icon--stop {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.chimes__play-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+}
+
+.chimes__play-cn {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  color: var(--ivory);
+}
+
+.chimes__play-en {
+  font-family: var(--ui);
+  font-size: 7.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.22em;
+  color: rgba(236, 201, 141, 0.84);
+}
+
+.chimes__play[aria-pressed="true"] {
+  border-color: rgba(251, 231, 189, 0.78);
+  background: linear-gradient(120deg, rgba(236, 201, 141, 0.24), rgba(236, 201, 141, 0.09));
+  box-shadow: 0 0 34px -12px rgba(236, 201, 141, 0.55);
+}
+
+.chimes__play[aria-pressed="true"] .chimes__play-disc {
+  background: linear-gradient(140deg, #fbf0d9 0%, #f2cf98 50%, #e2b273 100%);
+  box-shadow: 0 0 0 1px rgba(255, 246, 226, 0.4), 0 0 26px -2px rgba(236, 201, 141, 0.8);
+}
+
+.chimes__play[aria-pressed="true"] .chimes__play-disc::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 231, 189, 0.6);
+  animation: chime-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.chimes__play[aria-pressed="true"] .chimes__play-icon--play {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.chimes__play[aria-pressed="true"] .chimes__play-icon--stop {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes chime-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%,
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chimes__play:hover {
+    border-color: rgba(251, 231, 189, 0.8);
+    box-shadow: 0 14px 36px -18px rgba(236, 201, 141, 0.6);
+    transform: translateY(-1px);
+  }
+
+  .chimes__play:hover::before {
+    opacity: 0.7;
+  }
+}
+
+.chimes__play:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* ---------- 8. Console foot / status ---------- */
+.chimes__console-foot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(248, 241, 228, 0.1);
+}
+
+.chimes__status {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-height: 20px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  color: rgba(248, 241, 228, 0.72);
+}
+
+.chimes__status-star {
+  flex: none;
+  font-size: 9px;
+  color: var(--gold);
+}
+
+.chimes__footnote {
+  flex: none;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  color: rgba(248, 241, 228, 0.58);
+  white-space: nowrap;
+}
+
+.chimes__footnote span {
+  margin: 0 3px;
+  color: rgba(236, 201, 141, 0.7);
+}
+
+/* ---------- 9. No-JS fallback ---------- */
+.chimes__fallback {
+  display: none;
+}
+
+html.no-js .chimes .js-only {
+  display: none !important;
+}
+
+html.no-js .chimes__fallback {
+  display: block;
+  margin-top: clamp(28px, 3.2vw, 44px);
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid rgba(236, 201, 141, 0.22);
+  border-radius: 6px;
+  background:
+    radial-gradient(60% 80% at 50% 0%, rgba(236, 201, 141, 0.07), transparent 70%),
+    linear-gradient(180deg, rgba(13, 19, 36, 0.82), rgba(6, 8, 18, 0.5));
+}
+
+.chimes__fallback-kicker {
+  font-family: var(--ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.6;
+  color: rgba(236, 201, 141, 0.84);
+}
+
+.chimes__fallback-title {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: clamp(23px, 2.4vw, 30px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  color: var(--ivory);
+}
+
+.chimes__fallback-lead {
+  margin-top: 14px;
+  max-width: 46em;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(248, 241, 228, 0.7);
+}
+
+.chimes__fallback-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 14px 12px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(248, 241, 228, 0.1);
+}
+
+.chimes__fallback-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.chimes__fallback-list span {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  color: rgba(236, 201, 141, 0.8);
+}
+
+.chimes__fallback-list strong {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  color: var(--ivory);
+}
+
+.chimes__fallback-list em {
+  font-family: var(--ui);
+  font-style: normal;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: rgba(248, 241, 228, 0.6);
+}
+
+.chimes__fallback-list small {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--gold-light);
+}
+
+.chimes__fallback-note {
+  margin-top: 22px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: rgba(248, 241, 228, 0.64);
+}
+
+/* ---------- 10. Responsive: tablet & narrow desktop ---------- */
+@media (max-width: 1120px) {
+  .chimes__console {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "tracks tracks"
+      "player play"
+      "foot foot";
+    column-gap: 28px;
+    row-gap: 20px;
+  }
+
+  .chimes__play {
+    justify-self: end;
+  }
+
+  .chimes__scale {
+    flex-basis: 300px;
+    width: 300px;
+  }
+}
+
+@media (max-width: 900px) {
+  .chime-key__en {
+    display: none;
+  }
+
+  .chime-key {
+    height: 124px;
+  }
+}
+
+@media (max-width: 860px) {
+  .chimes__head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  .chimes__scale {
+    flex: none;
+    width: 100%;
+    padding-top: 13px;
+  }
+
+  .chimes__scale-notes {
+    margin-top: 11px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .chimes__scale-caption {
+    display: none;
+  }
+
+  .chimes__scale-name {
+    font-size: 14px;
+  }
+}
+
+/* ---------- 11. Responsive: phone ---------- */
+@media (max-width: 700px) {
+  .chimes__title {
+    margin-top: 12px;
+  }
+
+  .chimes__intro {
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: rgba(248, 241, 228, 0.72);
+  }
+
+  .chimes__scale-kicker {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  .chimes__scale-note {
+    font-size: 19px;
+  }
+
+  .chimes__scale-notes li {
+    min-width: 0;
+  }
+
+  .chimes__stage {
+    height: clamp(438px, 124vw, 500px);
+    margin-top: 22px;
+  }
+
+  .chimes__stage-top {
+    top: 16px;
+    left: 20px;
+    right: 20px;
+    font-size: 7.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .chimes__stage-tag--right {
+    display: none;
+  }
+
+  .chimes__stage-frame {
+    inset: 9px;
+  }
+
+  .chimes__stage-frame i {
+    width: 12px;
+    height: 12px;
+  }
+
+  .chimes__harp {
+    left: 7px;
+    right: 7px;
+    bottom: 40px;
+  }
+
+  .chime-key {
+    --arc-scale: 0.55;
+    height: 122px;
+    padding: 0 1px;
+    border-radius: 30px 30px 8px 8px;
+  }
+
+  .chime-key::before {
+    inset: 14px 4px 0;
+    border-radius: 32px 32px 10px 10px;
+  }
+
+  .chime-key__node {
+    width: 34px;
+    height: 34px;
+  }
+
+  .chime-key__node svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .chime-key__node::before,
+  .chime-key__node::after {
+    inset: 3px;
+  }
+
+  .chime-key__name {
+    margin-top: 7px;
+    font-size: 16.5px;
+    letter-spacing: 0.04em;
+    text-indent: 0.04em;
+  }
+
+  .chime-key__sub {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 5px;
+  }
+
+  .chime-key__note {
+    font-size: 14px;
+  }
+
+  .chime-key__ord {
+    font-size: 8.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .chime-key__en {
+    display: none;
+  }
+
+  .chimes__hint {
+    bottom: 12px;
+    gap: 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+  }
+
+  .chimes__console {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "tracks"
+      "play"
+      "player"
+      "foot";
+    row-gap: 16px;
+    margin-top: 24px;
+  }
+
+  .chimes__tracks-hint {
+    display: none;
+  }
+
+  .chimes__tabs {
+    margin-top: 9px;
+    gap: 6px;
+  }
+
+  .chime-track {
+    justify-content: center;
+    gap: 5px;
+    min-height: 50px;
+    padding: 8px 5px;
+  }
+
+  .chime-track__index {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .chime-track__title {
+    font-size: 14.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .chime-track__meta {
+    display: none;
+  }
+
+  .chimes__play {
+    width: 100%;
+    justify-content: center;
+    min-height: 56px;
+    padding: 7px 18px;
+  }
+
+  .chimes__play-disc {
+    width: 38px;
+    height: 38px;
+  }
+
+  .chimes__now-title {
+    font-size: 23px;
+  }
+
+  .chimes__now-desc {
+    font-size: 12.5px;
+    line-height: 1.8;
+    min-height: 0;
+  }
+
+  .chimes__console-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 12px;
+  }
+
+  .chimes__status {
+    font-size: 11.5px;
+    line-height: 1.7;
+  }
+
+  .chimes__footnote {
+    white-space: normal;
+    font-size: 9.5px;
+  }
+
+  html.no-js .chimes__fallback {
+    margin-top: 22px;
+    padding: 22px 18px;
+  }
+}
+
+/* ---------- 12. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .chime-key.is-sounding .chime-key__node::after,
+  .chimes__play[aria-pressed="true"] .chimes__play-disc::after {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .chimes__play:hover,
+  .chimes__play:active {
+    transform: none;
+  }
+}
